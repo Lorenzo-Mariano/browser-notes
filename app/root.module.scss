@@ -1,0 +1,13 @@
+.app {
+  // display: flex;
+  height: 100lvh;
+  color: var(--text);
+
+}
+
+.fallback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100lvh;
+}

@@ -1,0 +1,64 @@
+.page {
+  --cover-width: 205px;
+  --cover-height: 305px;
+  --book-padding: 0.5rem;
+  --books-per-row: 4;
+  --books-gap: 0.5rem;
+  --books-border-size: 2px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100dvh;
+  background-color: var(--background);
+
+  .books {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+    gap: var(--books-gap);
+
+    width: calc((var(--cover-width) + (2 * var(--book-padding))) * var(--books-per-row) + (var(--books-gap) * (var(--books-per-row) - 1)) + (2 * var(--books-border-size) * var(--books-per-row)));
+
+    .book {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      padding: var(--book-padding);
+      gap: 0.5rem;
+
+      text-decoration: none;
+      max-width: var(--cover-width);
+      background-color: var(--surface);
+
+      border: var(--books-border-size) solid var(--border);
+
+      &:hover {
+        background-color: var(--surface-hover);
+      }
+
+      .imgFrame {
+        height: var(--cover-height);
+        width: var(--cover-width);
+
+        img {
+          object-fit: cover;
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    --cover-width: 150px;
+    --cover-height: 225px;
+    --books-per-row: 3;
+  }
+}

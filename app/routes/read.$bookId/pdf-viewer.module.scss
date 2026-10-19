@@ -1,0 +1,111 @@
+.viewer {
+  background-color: var(--background);
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .loading {
+    display: flex;
+    align-items: center;
+    height: 100dvh;
+  }
+
+  .document {
+    display: flex;
+
+    .page {
+      zoom: 0.5;
+      filter: invert(0.88) hue-rotate(180deg) brightness(0.92) contrast(1.05);
+    }
+
+    .preload {
+      display: none;
+    }
+  }
+
+  &[data-theme='light'] {
+    .document .page {
+      filter: none;
+    }
+  }
+
+  &[data-theme='solarized-light'] {
+    .document .page {
+      filter: sepia(0.22) saturate(1.05) brightness(0.98);
+    }
+  }
+
+  &[data-theme='gruvbox'] {
+    .document .page {
+      filter: invert(0.88) hue-rotate(180deg) sepia(0.08) saturate(1.05) brightness(0.94) contrast(1.04);
+    }
+  }
+
+  &[data-theme='nord'] {
+    .document .page {
+      filter: invert(0.88) hue-rotate(180deg) brightness(0.94) contrast(1.02);
+    }
+  }
+
+  &[data-theme='tokyo-night'] {
+    .document .page {
+      filter: invert(0.86) hue-rotate(180deg) brightness(0.92) contrast(1.05);
+    }
+  }
+
+  // in the end, I want this to render over the PDF
+  // then it goes invisi and shi
+  .controls {
+    position: absolute;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: row;
+
+    padding: 0.25rem;
+    gap: 2rem;
+
+    margin-top: 1rem;
+    padding: 1rem;
+
+    border: 2px solid var(--border);
+    border-radius: 1rem;
+    background-color: var(--surface);
+
+    .group {
+      display: flex;
+      gap: 0.5rem;
+
+      .spread {
+        background: unset;
+        border: unset;
+
+        cursor: pointer;
+        width: 2rem;
+
+        border-radius: 0.25rem;
+
+        &:hover {
+          color: var(--background);
+          background-color: var(--primary);
+        }
+      }
+
+      .spread.selected {
+        color: var(--background);
+        background-color: var(--secondary);
+      }
+    }
+
+    input {
+      border-radius: 0.25rem;
+      border-style: solid;
+      border-color: var(--border);
+      padding: 0.2rem 0.5rem;
+
+      background-color: var(--background);
+    }
+  }
+}

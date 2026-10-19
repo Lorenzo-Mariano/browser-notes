@@ -1,0 +1,146 @@
+const apiUrl = import.meta.env.VITE_API_URL;
+
+export const api = {
+    me: async () => {
+        const res = await fetch(apiUrl + "/auth/me", {
+            credentials: "include",
+        });
+
+        if (!res.ok) {
+            return null;
+        }
+
+        const user = await res.json();
+        return user as JwtPayload;
+    },
+
+    getMyBooks: async () => {
+        const res = await fetch(apiUrl + "/books", {
+            credentials: "include",
+        });
+
+        if (!res.ok) {
+            const error: Exception = await res.json();
+
+            if (error.error === "Unauthorized") {
+                return null;
+            }
+
+            throw new Error(`getBooks failed: ${error.message}`);
+        }
+
+        const books = await res.json();
+        return books as Book[];
+    },
+
+    getBook: async (id: string) => {
+        const res = await fetch(apiUrl + "/books/read/" + id, {
+            credentials: "include",
+        });
+
+        if (!res.ok) {
+            const error = (await res.json()) as Exception;
+            throw new Error(`getBook failed: ${error.message}`);
+        }
+
+        const contentType = res.headers.get("Content-Type");
+
+        console.log("Got this content type:", contentType);
+
+        if (contentType === "application/epub+zip") {
+            const book = await res.arrayBuffer();
+            return { mimeType: contentType, epubBuffer: book };
+        }
+
+        if (contentType === "application/epub+zip; charset=utf-8") {
+            const signedUrl = await res.text();
+            return { mimeType: contentType, signedUrl };
+        }
+
+        if (contentType === "application/pdf; charset=utf-8") {
+            const signedUrl = await res.text();
+            return { mimeType: contentType, signedUrl };
+        }
+
+        if (contentType === "application/pdf") {
+            const book = await res.bytes();
+            return { mimeType: contentType, pdfBuffer: book };
+        }
+    },
+
+    uploadBooks: async (books: FormData) => {
+        const response = await fetch(import.meta.env.VITE_API_URL + "/books", {
+            method: "POST",
+            credentials: "include",
+            body: books,
+        });
+
+        if (!response.ok) {
+            const error = (await response.json()) as Exception;
+            throw new Error("Importing books failed: " + error.message);
+        }
+
+        return (await response.json()) as { message: string };
+    },
+
+    login: async (inputs: FormData) => {
+        const credentials = Object.fromEntries(inputs);
+
+        const res = await fetch(apiUrl + "/auth/login", {
+            headers: {
+                "Content-Type": "application/json",
+            },
+            method: "POST",
+            credentials: "include",
+            body: JSON.stringify(credentials),
+        });
+
+        if (!res.ok) {
+            const error = (await res.json()) as Exception;
+
+            if (error.message === "Invalid email or password.") {
+                return error;
+            }
+
+            throw new Error("Login failed: " + error.message);
+        }
+
+        return (await res.json()) as { message: string };
+    },
+
+    logout: async () => {
+        const res = await fetch(apiUrl + "/auth/logout", {
+            credentials: "include",
+            method: "POST",
+        });
+
+        if (!res.ok) {
+            const error = (await res.json()) as Exception;
+            throw new Error(`Logout failed: ${error.message}`);
+        }
+
+        return await res.json();
+    },
+};
+
+// Assuming the server throws one
+type Exception = {
+    message: string;
+    error?: string;
+    statusCode: number;
+};
+
+export type JwtPayload = {
+    sub: number;
+    eml: string;
+    iat: number;
+    exp: number;
+};
+
+export type Book = {
+    id: number;
+    title: string;
+    key: string;
+    mimetype: string;
+    thumbnail?: string;
+};
