@@ -3,12 +3,39 @@
   --font-small: 0.8rem;
   --font-big: 1.2rem;
 
+  --scrollbar-width: 8px;
+  --scrollbar-track: var(--surface);
+  --scrollbar-thumb: var(--border);
+  --scrollbar-thumb-hover: var(--text-muted);
+
   * {
     padding: 0;
     margin: 0;
     font-family: Raleway;
     color: var(--text);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
+
+  *::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+
 
   input[type="number"] {
     appearance: textfield;
@@ -21,7 +48,7 @@
   }
 
   [data-theme="light"] {
-    --background: #ffffff;
+    --background: #fafafa;
     --surface: #f5f5f5;
     --surface-hover: #eaeaea;
 
@@ -36,6 +63,10 @@
     --success: #404040;
     --warning: #525252;
     --danger: #171717;
+
+    --scrollbar-track: var(--surface);
+    --scrollbar-thumb: var(--border);
+    --scrollbar-thumb-hover: var(--text-muted);
   }
 
   [data-theme="solarized-light"] {
@@ -54,6 +85,11 @@
     --success: #859900;
     --warning: #b58900;
     --danger: #dc322f;
+
+
+    --scrollbar-track: var(--surface);
+    --scrollbar-thumb: var(--border);
+    --scrollbar-thumb-hover: var(--text-muted);
   }
 
   [data-theme="gruvbox"] {
@@ -72,6 +108,10 @@
     --success: #b8bb26;
     --warning: #fe8019;
     --danger: #fb4934;
+
+    --scrollbar-track: var(--surface);
+    --scrollbar-thumb: var(--border);
+    --scrollbar-thumb-hover: var(--text-muted);
   }
 
   [data-theme="nord"] {
@@ -90,6 +130,10 @@
     --success: #a3be8c;
     --warning: #ebcb8b;
     --danger: #bf616a;
+
+    --scrollbar-track: var(--surface);
+    --scrollbar-thumb: var(--border);
+    --scrollbar-thumb-hover: var(--text-muted);
   }
 
   [data-theme="tokyo-night"] {
@@ -108,5 +152,9 @@
     --success: #9ece6a;
     --warning: #e0af68;
     --danger: #f7768e;
+
+    --scrollbar-track: var(--surface);
+    --scrollbar-thumb: var(--border);
+    --scrollbar-thumb-hover: var(--text-muted);
   }
 }

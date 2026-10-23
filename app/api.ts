@@ -45,8 +45,6 @@ export const api = {
 
         const contentType = res.headers.get("Content-Type");
 
-        console.log("Got this content type:", contentType);
-
         if (contentType === "application/epub+zip") {
             const book = await res.arrayBuffer();
             return { mimeType: contentType, epubBuffer: book };

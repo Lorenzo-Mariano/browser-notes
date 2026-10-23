@@ -8,8 +8,6 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
     try {
         const response = await api.getBook(params.bookId);
 
-        console.log(response);
-
         if (!response) {
             throw new Error("book might neither be an epub or a pdf");
         }
@@ -34,12 +32,12 @@ export default function Read({ loaderData }: Route.ComponentProps) {
 
             {loaderData.mimeType === "application/pdf" && (
                 <PdfViewer
-                    buffer={loaderData.pdfBuffer! as Uint8Array<ArrayBuffer>}
+                    pdf={loaderData.pdfBuffer! as Uint8Array<ArrayBuffer>}
                 />
             )}
 
             {loaderData.mimeType === "application/pdf; charset=utf-8" && (
-                <PdfViewer url={loaderData.signedUrl!} />
+                <PdfViewer pdf={loaderData.signedUrl!} />
             )}
         </div>
     );
