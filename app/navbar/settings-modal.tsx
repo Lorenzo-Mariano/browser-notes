@@ -1,8 +1,62 @@
-import styles from "./navbar.module.scss";
+import styles from "./settings.module.scss";
+import { useAtom, useSetAtom } from "jotai";
+import { settingsAtom, themeAtom, themeNames, type Theme } from "~/app-atoms";
 
-const themes = ["light", "solarized-light", "gruvbox", "nord", "tokyo-night"];
+export function SettingsModal() {
+    const setTheme = useSetAtom(themeAtom);
+    const [settings, setSettings] = useAtom(settingsAtom);
 
-function formatThemeName(theme: string): string {
+    return (
+        <div id="settings" popover="auto" className={styles.settings}>
+            <div>
+                <h2>Settings</h2>
+                <section>
+                    <h3>Theme</h3>
+                    <ul className="theme-select">
+                        {themeNames.map((t, idx) => (
+                            <li key={idx}>
+                                <span onClick={() => setTheme(t)}>
+                                    {formatThemeName(t)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>EPub Viewer</h3>
+                    <ul>
+                        <li>font size</li>
+                        <li>font family</li>
+                        <li>Allow scripts</li>
+                    </ul>
+                </section>
+
+                <section className={styles.pdf}>
+                    <h3>PDF Viewer</h3>
+                    <div>
+                        <input
+                            id="pdf-theme"
+                            type="checkbox"
+                            checked={settings.pdfFollowsTheme}
+                            onChange={(e) =>
+                                setSettings((prev) => ({
+                                    ...prev,
+                                    pdfFollowsTheme: e.target.checked,
+                                }))
+                            }
+                        />
+                        <label htmlFor="pdf-theme">
+                            Apply theme colors to pages
+                        </label>
+                    </div>
+                </section>
+            </div>
+        </div>
+    );
+}
+
+function formatThemeName(theme: Theme) {
     if (theme.length === 1) {
         return theme.toUpperCase();
     }
@@ -14,49 +68,4 @@ function formatThemeName(theme: string): string {
     });
 
     return uppercasedWords.join(" ");
-}
-
-export function SettingsModal({
-    setTheme,
-}: {
-    setTheme: React.Dispatch<React.SetStateAction<string>>;
-}) {
-    return (
-        <dialog id="settings" popover="auto" className={styles.settings}>
-            <div>
-                <h1>Settings</h1>
-                <section>
-                    <h2>Theme</h2>
-                    <ul className="theme-select">
-                        {themes.map((t, idx) => (
-                            <li key={idx}>
-                                <span onClick={() => setTheme(t)}>
-                                    {formatThemeName(t)}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-
-                <section>
-                    <h2>EPub Viewer</h2>
-                    <ul>
-                        <li>font size</li>
-                        <li>font family</li>
-                        <li>
-                            Allow scripts (meaning u can click links in the doc)
-                        </li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h2>PDF Viewer</h2>
-                    <ul>
-                        <li>single spread</li>
-                        <li>double spread</li>
-                    </ul>
-                </section>
-            </div>
-        </dialog>
-    );
 }

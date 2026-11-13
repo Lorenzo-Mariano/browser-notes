@@ -1,0 +1,100 @@
+.bookmarks {
+  position: relative;
+
+  button {
+    width: 2rem;
+    border: 0;
+    border-radius: 4px;
+
+    &.bookmarked {
+      background: var(--secondary);
+
+      * {
+        color: var(--background);
+      }
+
+    }
+
+    &:hover {
+      background: var(--primary);
+
+      * {
+        color: var(--background);
+      }
+    }
+  }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 180px;
+    padding: 8px;
+
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+
+    .bookmark {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      button {
+        padding: 8px 10px;
+
+        border: 0;
+        border-radius: 4px;
+
+        background: transparent;
+        color: var(--text);
+
+        cursor: pointer;
+
+        &:hover {
+          background: var(--primary);
+          color: var(--background);
+        }
+      }
+
+      button:first-child {
+        flex: 1;
+        text-align: left;
+      }
+
+      button:last-child {
+        flex: 0;
+        padding: 8px;
+      }
+    }
+
+    // "Bookmark current page" button
+    >button {
+      width: 100%;
+      padding: 8px 10px;
+
+      border: 0;
+      border-radius: 4px;
+
+      background: transparent;
+      color: var(--text);
+
+      text-align: left;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--primary);
+        color: var(--background);
+      }
+    }
+  }
+}

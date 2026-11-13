@@ -1,0 +1,19 @@
+  .account {
+    position: fixed;
+    position-anchor: --account-anchor;
+    position-area: right;
+
+    padding: 2rem;
+
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 0.5rem;
+    color: var(--text);
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+  }

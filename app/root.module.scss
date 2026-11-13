@@ -1,13 +1,24 @@
 .app {
-  // display: flex;
-  height: 100lvh;
+  // this might hide the mf epub be careful
+  display: flex;
+  background-color: var(--background);
+
+  // children are navbar + div called .page
+  >div#page {
+    flex-grow: 1;
+  }
+
+  height: 100dvh;
   color: var(--text);
 
+  .outletWrapper {
+    flex: 1;
+  }
 }
 
 .fallback {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100lvh;
+  height: 100dvh;
 }

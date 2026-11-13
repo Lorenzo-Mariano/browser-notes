@@ -81,6 +81,66 @@ export const api = {
         return (await response.json()) as { message: string };
     },
 
+    getBookmarks: async (id: number) => {
+        const res = await fetch(apiUrl + `/books/${id}/bookmarks`, {
+            credentials: "include",
+        });
+
+        if (!res.ok) {
+            const error: Exception = await res.json();
+            throw new Error(`getBookmarks failed: ${error.message}`);
+        }
+
+        return (await res.json()) as { bookmarks: string[] };
+    },
+
+    // epubs use cfi strings, but we'll just call it a page aqui
+    addBookmark: async (id: number, page: string) => {
+        const res = await fetch(apiUrl + `/books/${id}/bookmark`, {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ page }),
+        });
+
+        if (!res.ok) {
+            const error: Exception = await res.json();
+            throw new Error(`addBookmark failed: ${error.message}`);
+        }
+    },
+
+    removeBookmark: async (id: number, page: string) => {
+        const res = await fetch(apiUrl + `/books/${id}/bookmark`, {
+            method: "DELETE",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ page }),
+        });
+
+        if (!res.ok) {
+            const error: Exception = await res.json();
+            throw new Error(`removeBookmark failed: ${error.message}`);
+        }
+    },
+
+    removeBook: async (id: number) => {
+        const response = await fetch(
+            import.meta.env.VITE_API_URL + "/books/remove/" + id,
+            { method: "DELETE", credentials: "include" },
+        );
+
+        if (!response.ok) {
+            const error = (await response.json()) as Exception;
+            throw new Error("Failed to delete book: " + error.message);
+        }
+
+        return (await response.json()) as { message: string };
+    },
+
     login: async (inputs: FormData) => {
         const credentials = Object.fromEntries(inputs);
 

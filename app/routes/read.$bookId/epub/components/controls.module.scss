@@ -1,0 +1,68 @@
+.topTrigger {
+  position: fixed;
+  z-index: 3;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 20px;
+  width: 50%;
+
+  margin: 0 auto;
+}
+
+.controls {
+  position: absolute;
+  z-index: 2; // needs to be above epub 
+
+  left: 50%;
+  transform: translate(-50%, 1rem);
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+
+  border: 2px solid var(--border);
+  border-radius: 1rem;
+  background-color: var(--surface) !important;
+
+  transition: transform 200ms ease, opacity 200ms ease;
+
+  &.hidden {
+    transform: translate(calc(-50%), -50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  button {
+    border-radius: 0.25rem;
+    padding: 0.15rem;
+
+    &:hover {
+      color: var(--background);
+      background-color: var(--primary);
+
+      * {
+        color: var(--background);
+      }
+    }
+
+    &.locked {
+      background-color: var(--secondary);
+
+      * {
+        color: var(--background);
+      }
+    }
+  }
+
+  .group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+}

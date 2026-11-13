@@ -1,19 +1,20 @@
-import styles from "./navbar.module.scss";
+import styles from "./account.module.scss";
 import { Form, useNavigation } from "react-router";
+import type { JwtPayload } from "~/api";
 
-export function AccountModal() {
+export function AccountModal({ user }: { user: JwtPayload }) {
     const { state } = useNavigation();
 
     return (
-        <dialog id="account" popover="auto" className={styles.account}>
-            <div>
-                <h1>manage acc here ig</h1>
-                <Form action="/logout" method="POST">
-                    <h1>Logout?</h1>
-                    {state != "idle" && <span>Logging out...</span>}
-                    <input type="submit" />
-                </Form>
-            </div>
-        </dialog>
+        <div id="account" popover="auto" className={styles.account}>
+            <Form action="/logout" method="POST">
+                <div>
+                    <h2>Account</h2>
+                    <span>Logged in as {user.eml}</span>
+                </div>
+                {state != "idle" && <span>Logging out...</span>}
+                <input type="submit" value="Logout" />
+            </Form>
+        </div>
     );
 }

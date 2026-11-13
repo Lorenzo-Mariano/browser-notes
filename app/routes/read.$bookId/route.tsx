@@ -1,8 +1,10 @@
 import type { Route } from "./+types/route";
-import { EpubViewer } from "./epub-viewer";
-import { PdfViewer } from "./pdf-viewer";
+import { EpubViewer } from "./epub/epub-viewer";
+import { PdfViewer } from "./pdf/pdf-viewer";
 import styles from "./read.module.scss";
+import { useAtomValue } from "jotai";
 import { api } from "~/api";
+import { navbarAtom } from "~/app-atoms";
 
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
     try {
@@ -19,35 +21,35 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
     }
 }
 
-export default function Read({ loaderData }: Route.ComponentProps) {
+export default function Read(routeProps: Route.ComponentProps) {
+    const { hide } = useAtomValue(navbarAtom);
+
     return (
-        <div className={styles.page}>
-            {loaderData.mimeType === "application/epub+zip" && (
-                <EpubViewer epub={loaderData.epubBuffer as ArrayBuffer} />
-            )}
-
-            {loaderData.mimeType === "application/epub+zip; charset=utf-8" && (
-                <EpubViewer epub={loaderData.signedUrl as string} />
-            )}
-
-            {loaderData.mimeType === "application/pdf" && (
-                <PdfViewer
-                    pdf={loaderData.pdfBuffer! as Uint8Array<ArrayBuffer>}
-                />
-            )}
-
-            {loaderData.mimeType === "application/pdf; charset=utf-8" && (
-                <PdfViewer pdf={loaderData.signedUrl!} />
-            )}
+        <div id="page" className={`${styles.page} ${hide && styles.expand}`}>
+            <RenderViewer {...routeProps} />
         </div>
     );
 }
 
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-    return (
-        <div className="error">
-            <h1>Something went wrong uwuwuwuk</h1>
-            <pre>{JSON.stringify(error, null, 2)}</pre>
-        </div>
-    );
+function RenderViewer({ loaderData }: Route.ComponentProps) {
+    switch (loaderData.mimeType) {
+        case "application/epub+zip":
+            return <EpubViewer epub={loaderData.epubBuffer as ArrayBuffer} />;
+
+        case "application/epub+zip; charset=utf-8":
+            return <EpubViewer epub={loaderData.signedUrl as string} />;
+
+        case "application/pdf":
+            return (
+                <PdfViewer
+                    pdf={loaderData.pdfBuffer! as Uint8Array<ArrayBuffer>}
+                />
+            );
+
+        case "application/pdf; charset=utf-8":
+            return <PdfViewer pdf={loaderData.signedUrl!} />;
+
+        default:
+            return null;
+    }
 }

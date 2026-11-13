@@ -1,97 +1,108 @@
-.sidebar {
-  position: fixed;
-  width: min-content;
-  z-index: 2; // epub render sits at 1
+.trigger {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 40px;
 
-  top: 50%;
-  left: 1rem;
-  transform: translate(0, -50%);
+  height: 100vh;
+}
 
+.wrapper {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1rem;
+  justify-content: center;
+  z-index: 2; // epub render sits at 1
 
-  background-color: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 1rem;
 
-  * {
-    color: var(--text);
-    border-color: var(--border);
+  width: calc(1rem + 60px);
+  transition:
+    width 200ms ease,
+    padding 200ms ease,
+    transform 200ms ease,
+    opacity 200ms ease;
+
+  &.hidden {
+    width: 0;
+    padding: 0;
+
+    transform: translateX(calc(-100% - 1rem));
+    opacity: 0;
+    pointer-events: none;
   }
 
-  dialog {
+  .navbar {
+    anchor-name: --sidebar-anchor;
+
+    // position: fixed;
     background-color: var(--surface);
 
-    input {
-      background-color: var(--background);
-    }
-  }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-  li {
-    &:hover {
-      font-weight: 600;
-    }
-
-    cursor: pointer;
-  }
-
-  button {
-    background-color: unset;
-    border: unset;
-
-    &:hover {
-      cursor: pointer;
-    }
-  }
-
-  .import {
-    top: 50%;
-    left: 10%;
-
-    width: 600px;
+    gap: 1rem;
     padding: 1rem;
+    margin-left: 1rem;
 
-    form {
-      padding: 1rem;
-    }
-  }
+    border: 2px solid var(--border);
+    border-radius: 1rem;
 
-  .login {
-    top: 50%;
-    left: 10%;
-    padding: 2rem;
-  }
-
-  .account {
-    top: 50%;
-    left: 10%;
-    padding: 2rem;
-  }
-
-  .settings {
-    transform: translate(-50%, -50%);
-    top: 50%;
-    left: 50%;
-
-    max-width: 500px;
-    padding: 1rem;
-
-    &>div {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
+    * {
+      color: var(--text);
+      border-color: var(--border);
     }
 
-    h2 {
-      text-align: left;
+    a,
+    button {
+      border-radius: 0.25rem;
     }
 
-    ul {
-      text-align: left;
-      list-style: none;
+    button {
+      background-color: unset;
+      border: unset;
+      padding: 0.15rem;
+
+      // every popover 'main parent'
+      >div {
+        margin: 1rem;
+      }
+
+      &:hover {
+        cursor: pointer;
+      }
+
+      &.locked {
+        background-color: var(--secondary);
+
+        * {
+          color: var(--background);
+        }
+      }
+    }
+
+    div {
+      background-color: var(--surface);
+
+      input {
+        background-color: var(--background);
+      }
+    }
+
+    .importButton {
+      anchor-name: --import-anchor;
+    }
+
+    .loginButton {
+      anchor-name: --login-anchor;
+    }
+
+    .accountButton {
+      anchor-name: --account-anchor;
+    }
+
+    .settingsButton {
+      anchor-name: --settings-anchor;
     }
   }
 }

@@ -1,0 +1,44 @@
+  .settings {
+    position: fixed;
+    position-anchor: --settings-anchor;
+    position-area: right;
+
+    min-width: 300px;
+    padding: 1rem;
+
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 0.5rem;
+    color: var(--text);
+
+    // actual contents
+    >div {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+
+      h3 {
+        text-align: left;
+        margin-bottom: 0.5rem;
+      }
+
+      ul {
+        text-align: left;
+        list-style: none;
+
+        li {
+          &:hover {
+            font-weight: 600;
+            cursor: pointer;
+          }
+        }
+      }
+
+      .pdf {
+        >div {
+          display: flex;
+          gap: 0.5rem;
+        }
+      }
+    }
+  }

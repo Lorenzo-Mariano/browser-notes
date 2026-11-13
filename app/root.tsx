@@ -1,9 +1,11 @@
 import type { Route } from "./+types/root";
-import { api, type JwtPayload } from "./api";
+import { api } from "./api";
+import { themeAtom, userAtom } from "./app-atoms";
 import "./app.scss";
 import { NavBar } from "./navbar/navbar";
 import styles from "./root.module.scss";
-import { useTheme, ThemeProvider } from "./use-theme";
+import { useAtomValue, useSetAtom } from "jotai";
+import { useEffect } from "react";
 import {
     isRouteErrorResponse,
     Links,
@@ -11,6 +13,7 @@ import {
     Outlet,
     Scripts,
     ScrollRestoration,
+    useNavigate,
 } from "react-router";
 
 export const links: Route.LinksFunction = () => [
@@ -53,20 +56,25 @@ export async function clientLoader() {
 }
 
 export default function Root({ loaderData: user }: Route.ComponentProps) {
-    return (
-        <ThemeProvider>
-            <App user={user} />
-        </ThemeProvider>
-    );
+    const setUser = useSetAtom(userAtom);
+
+    useEffect(() => {
+        setUser(user);
+    }, [user, setUser]);
+
+    return <App />;
 }
 
-function App({ user }: { user: JwtPayload | null }) {
-    const { theme, setTheme } = useTheme();
+function App() {
+    const theme = useAtomValue(themeAtom);
 
     return (
         <main className={styles.app} data-theme={theme}>
-            <NavBar user={user} setTheme={setTheme} />
-            <Outlet />
+            <div id="modal-root" />
+            <NavBar />
+            <div className={styles.outletWrapper}>
+                <Outlet />
+            </div>
         </main>
     );
 }
@@ -80,6 +88,9 @@ export function HydrateFallback() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+    const theme = useAtomValue(themeAtom);
+    const navigate = useNavigate();
+
     let message = "Oops!";
     let details = "An unexpected error occurred.";
     let stack: string | undefined;
@@ -96,14 +107,22 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     }
 
     return (
-        <main className="pt-16 p-4 container mx-auto">
-            <h1>{message}</h1>
-            <p>{details}</p>
-            {stack && (
-                <pre className="w-full p-4 overflow-x-auto">
-                    <code>{stack}</code>
-                </pre>
-            )}
+        <main className={styles.app} data-theme={theme}>
+            <NavBar />
+            <div id="error-boundary">
+                <div id="details">
+                    <h1>{message}</h1>
+                    <p>{details}</p>
+                    <button id="back" onClick={() => navigate(-1)}>
+                        Go back
+                    </button>
+                    {stack && (
+                        <pre>
+                            <code>{stack}</code>
+                        </pre>
+                    )}
+                </div>
+            </div>
         </main>
     );
 }

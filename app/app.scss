@@ -36,6 +36,30 @@
     background: var(--scrollbar-thumb-hover);
   }
 
+  input,
+  button,
+  a {
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      border-color: var(--background);
+    }
+  }
+
+  input {
+    border-radius: 0.25rem;
+    border-style: solid;
+    border-color: var(--border);
+    padding: 0.2rem 0.5rem;
+
+    background-color: var(--background);
+
+  }
+
+  button {
+    border: unset;
+    background-color: unset;
+    cursor: pointer;
+  }
 
   input[type="number"] {
     appearance: textfield;
@@ -45,6 +69,20 @@
   input[type="number"]::-webkit-inner-spin-button,
   input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
+  }
+
+  div#error-boundary {
+    background-color: var(--background);
+    min-height: 100%;
+
+    >div#details {
+      padding: 1rem;
+
+      button#back {
+        color: var(--primary);
+        text-decoration: underline;
+      }
+    }
   }
 
   [data-theme="light"] {
@@ -86,6 +124,28 @@
     --warning: #b58900;
     --danger: #dc322f;
 
+
+    --scrollbar-track: var(--surface);
+    --scrollbar-thumb: var(--border);
+    --scrollbar-thumb-hover: var(--text-muted);
+  }
+
+  [data-theme="dark"] {
+    --background: #18181b;
+    --surface: #27272a;
+    --surface-hover: #3f3f46;
+
+    --text: #f4f4f5;
+    --text-muted: #a1a1aa;
+
+    --primary: #60a5fa;
+    --secondary: #a78bfa;
+
+    --border: #3f3f46;
+
+    --success: #4ade80;
+    --warning: #facc15;
+    --danger: #f87171;
 
     --scrollbar-track: var(--surface);
     --scrollbar-thumb: var(--border);
@@ -152,6 +212,28 @@
     --success: #9ece6a;
     --warning: #e0af68;
     --danger: #f7768e;
+
+    --scrollbar-track: var(--surface);
+    --scrollbar-thumb: var(--border);
+    --scrollbar-thumb-hover: var(--text-muted);
+  }
+
+  [data-theme="everforest"] {
+    --background: #2d353b;
+    --surface: #343f44;
+    --surface-hover: #3d484d;
+
+    --text: #d3c6aa;
+    --text-muted: #859289;
+
+    --primary: #a7c080;
+    --secondary: #83c092;
+
+    --border: #4f585e;
+
+    --success: #a7c080;
+    --warning: #dbbc7f;
+    --danger: #e67e80;
 
     --scrollbar-track: var(--surface);
     --scrollbar-thumb: var(--border);

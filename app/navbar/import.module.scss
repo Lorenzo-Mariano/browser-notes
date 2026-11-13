@@ -1,0 +1,59 @@
+  .import {
+    position: fixed;
+    position-anchor: --import-anchor;
+
+    min-width: 500px;
+
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--text);
+
+    form {
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 0;
+      gap: 1rem;
+
+      input {
+        min-width: 500px;
+        padding: 1rem;
+        border: 2px dashed var(--border);
+        background-color: var(--background);
+
+        &[type=submit] {
+          width: min-content;
+          align-self: flex-end;
+          padding: 0.6rem 1.25rem;
+          margin-right: 1rem;
+          border: 1px solid var(--border);
+          border-radius: 0.4rem;
+          color: var(--background);
+          background-color: var(--primary) !important;
+
+          &:hover {
+            cursor: pointer;
+            opacity: 0.85;
+          }
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+
+      }
+
+      span {
+        align-self: flex-start;
+        margin-left: 1rem;
+        font-size: 0.85rem;
+        opacity: 0.7;
+      }
+
+      .message {
+        font-size: 0.9rem;
+      }
+
+    }
+  }
