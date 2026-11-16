@@ -33,8 +33,6 @@
 
   .navbar {
     anchor-name: --sidebar-anchor;
-
-    // position: fixed;
     background-color: var(--surface);
 
     display: flex;
@@ -65,7 +63,19 @@
 
       // every popover 'main parent'
       >div {
-        margin: 1rem;
+        padding: 1rem 0 1rem 0;
+        margin: 2rem;
+        cursor: auto;
+
+        background-color: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
+
+        header {
+          padding-bottom: 1rem;
+          border-bottom: 1px solid var(--border);
+          width: 100%;
+        }
       }
 
       &:hover {
@@ -81,14 +91,6 @@
       }
     }
 
-    div {
-      background-color: var(--surface);
-
-      input {
-        background-color: var(--background);
-      }
-    }
-
     .importButton {
       anchor-name: --import-anchor;
     }
@@ -97,12 +99,35 @@
       anchor-name: --login-anchor;
     }
 
+    .signupButton {
+      anchor-name: --sign-up-anchor;
+    }
+
     .accountButton {
       anchor-name: --account-anchor;
     }
 
     .settingsButton {
       anchor-name: --settings-anchor;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    width: 100%;
+    max-width: 100%;
+    order: 1;
+
+    .navbar {
+      flex-direction: row;
+      justify-content: space-between;
+      overflow-x: scroll;
+
+      border-radius: unset;
+      margin: unset;
+      border: unset;
+      gap: 0;
     }
   }
 }

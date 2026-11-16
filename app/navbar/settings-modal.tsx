@@ -1,40 +1,42 @@
 import styles from "./settings.module.scss";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom } from "jotai";
 import { settingsAtom, themeAtom, themeNames, type Theme } from "~/app-atoms";
 
 export function SettingsModal() {
-    const setTheme = useSetAtom(themeAtom);
+    const [theme, setTheme] = useAtom(themeAtom);
     const [settings, setSettings] = useAtom(settingsAtom);
 
     return (
         <div id="settings" popover="auto" className={styles.settings}>
-            <div>
+            <header>
                 <h2>Settings</h2>
-                <section>
-                    <h3>Theme</h3>
-                    <ul className="theme-select">
-                        {themeNames.map((t, idx) => (
-                            <li key={idx}>
-                                <span onClick={() => setTheme(t)}>
-                                    {formatThemeName(t)}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+                <p>Modify the look and feel to your liking.</p>
+            </header>
 
-                <section>
-                    <h3>EPub Viewer</h3>
-                    <ul>
-                        <li>font size</li>
-                        <li>font family</li>
-                        <li>Allow scripts</li>
-                    </ul>
-                </section>
+            <fieldset className={styles.theme}>
+                <legend>Theme</legend>
+                <div>
+                    {themeNames.map((themeName) => (
+                        <label htmlFor={themeName} key={themeName}>
+                            <input
+                                type="radio"
+                                name="theme"
+                                id={themeName}
+                                value={themeName}
+                                checked={theme === themeName}
+                                onChange={() => setTheme(themeName)}
+                            />
 
-                <section className={styles.pdf}>
-                    <h3>PDF Viewer</h3>
-                    <div>
+                            {" " + formatThemeName(themeName)}
+                        </label>
+                    ))}
+                </div>
+            </fieldset>
+
+            <fieldset className={styles.pdf} id="pdf">
+                <legend>PDF Viewer</legend>
+                <div>
+                    <label htmlFor="pdf-theme">
                         <input
                             id="pdf-theme"
                             type="checkbox"
@@ -46,12 +48,10 @@ export function SettingsModal() {
                                 }))
                             }
                         />
-                        <label htmlFor="pdf-theme">
-                            Apply theme colors to pages
-                        </label>
-                    </div>
-                </section>
-            </div>
+                        Apply theme colors to pages
+                    </label>
+                </div>
+            </fieldset>
         </div>
     );
 }

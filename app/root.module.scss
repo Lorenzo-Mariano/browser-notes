@@ -22,3 +22,10 @@
   align-items: center;
   height: 100dvh;
 }
+
+@media (max-width: 640px) {
+  .app {
+    flex-direction: column;
+    // height: unset;
+  }
+}

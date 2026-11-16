@@ -1,24 +1,20 @@
   .import {
-    position: fixed;
     position-anchor: --import-anchor;
-
+    position-area: right;
     min-width: 500px;
-
-    background-color: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: 0.75rem;
-    color: var(--text);
 
     form {
       display: flex;
       flex-direction: column;
-      padding: 1.5rem 0;
       gap: 1rem;
 
       input {
         min-width: 500px;
         padding: 1rem;
         border: 2px dashed var(--border);
+        border-radius: unset;
+        border-left: unset;
+        border-right: unset;
         background-color: var(--background);
 
         &[type=submit] {
@@ -41,7 +37,6 @@
             cursor: not-allowed;
           }
         }
-
       }
 
       span {

@@ -113,6 +113,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
                 <div id="details">
                     <h1>{message}</h1>
                     <p>{details}</p>
+                    <p>{JSON.stringify(error)}</p>
                     <button id="back" onClick={() => navigate(-1)}>
                         Go back
                     </button>

@@ -3,6 +3,7 @@ import { ImportModal } from "./import-modal";
 import { LoginModal } from "./login-modal";
 import styles from "./navbar.module.scss";
 import { SettingsModal } from "./settings-modal";
+import { SignUpModal } from "./sign-up-modal";
 import { useAtom, useAtomValue } from "jotai";
 import {
     Import,
@@ -98,9 +99,13 @@ export function NavBar() {
                                 <LogIn strokeWidth={thickness} />
                                 <LoginModal />
                             </button>
-                            <NavLink to="/sign-up">
+                            <button
+                                className={styles.signupButton}
+                                popoverTarget="sign-up"
+                            >
                                 <UserPlus strokeWidth={thickness} />
-                            </NavLink>
+                                <SignUpModal />
+                            </button>
                         </>
                     )}
                     <button

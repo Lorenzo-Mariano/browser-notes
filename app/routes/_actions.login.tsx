@@ -1,9 +1,7 @@
-import type { Route } from "./+types/login";
-import { redirect } from "react-router";
+import type { Route } from "./+types/_actions.login";
 import { api } from "~/api";
 
 export async function clientAction({ request }: Route.ActionArgs) {
     const credentials = await request.formData();
-    await api.login(credentials);
-    return redirect("/");
+    return await api.login(credentials);
 }

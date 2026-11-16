@@ -11,7 +11,9 @@
   align-items: center;
 
   width: 100%;
-  height: 100dvh;
+  // height: 100dvh;
+  height: 100%;
+  flex-grow: 1;
   overflow-y: scroll;
 
   .books {
@@ -59,6 +61,14 @@
       }
     }
   }
+
+  .loginPrompt {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 @media (max-width: 900px) {
@@ -66,5 +76,15 @@
     --cover-width: 150px;
     --cover-height: 225px;
     --books-per-row: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    height: 100%;
+
+    .loginPrompt {
+      font-size: 75%;
+    }
   }
 }

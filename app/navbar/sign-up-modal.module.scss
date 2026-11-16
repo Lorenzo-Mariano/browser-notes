@@ -1,0 +1,73 @@
+.signUp {
+  position-anchor: --sign-up-anchor;
+  position-area: right;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 1rem;
+
+    header {
+      align-self: center;
+    }
+
+    span {
+      margin-left: 0.5rem;
+    }
+
+    input:is([type="email"], [type="password"]) {
+      width: 300px;
+      padding: 0.5rem;
+      border: 2px dashed var(--border);
+      border-radius: unset;
+      border-inline: unset;
+
+      &:focus-visible {
+        outline: unset;
+        border-block: 2px dashed var(--primary);
+      }
+    }
+
+    .success {
+      color: var(--success);
+    }
+
+    .error {
+      color: var(--danger);
+
+      span {
+        margin: unset;
+      }
+    }
+
+    .submitWrapper {
+      display: flex;
+      align-self: stretch;
+      padding-inline: 1rem;
+
+      input[type="submit"] {
+        align-self: flex-end;
+
+        width: 100%;
+        padding: 0.6rem 1.25rem;
+        border-radius: 0.4rem;
+
+        background-color: var(--primary) !important;
+        border: 1px solid var(--border);
+        color: var(--background);
+
+        &:hover:not(:disabled) {
+          cursor: pointer;
+          opacity: 0.85;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}

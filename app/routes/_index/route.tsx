@@ -5,7 +5,6 @@ import { Toast } from "./toast";
 import { useEffect, useState, type MouseEvent } from "react";
 import { NavLink, useSubmit } from "react-router";
 import { api, type Book } from "~/api";
-import { NavBar } from "~/navbar/navbar";
 
 export async function clientAction({ request }: Route.ClientActionArgs) {
     const formData = await request.formData();
@@ -35,31 +34,34 @@ export default function Bookshelf({
 
     return (
         <div id="page" className={styles.page}>
-            {!books && <LoginPrompt />}
+            {books ? (
+                <section className={styles.books}>
+                    {books?.length === 0 ? (
+                        <div className={styles.noBooks}>
+                            <h1>You have no books.</h1>
+                            <span>Import some to get started.</span>
+                        </div>
+                    ) : (
+                        books?.map((book) => (
+                            <Book
+                                key={book.id}
+                                book={book}
+                                openMenuId={openMenuId}
+                                setOpenMenuId={setOpenMenuId}
+                                onDelete={(id) =>
+                                    submit(
+                                        { bookId: String(id) },
+                                        { method: "delete" },
+                                    )
+                                }
+                            />
+                        ))
+                    )}
+                </section>
+            ) : (
+                <LoginPrompt />
+            )}
 
-            <section className={styles.books}>
-                {books?.length === 0 ? (
-                    <div className={styles.noBooks}>
-                        <h1>You have no books.</h1>
-                        <span>Import some to get started.</span>
-                    </div>
-                ) : (
-                    books?.map((book) => (
-                        <Book
-                            key={book.id}
-                            book={book}
-                            openMenuId={openMenuId}
-                            setOpenMenuId={setOpenMenuId}
-                            onDelete={(id) =>
-                                submit(
-                                    { bookId: String(id) },
-                                    { method: "delete" },
-                                )
-                            }
-                        />
-                    ))
-                )}
-            </section>
             <BookToast message={toast} onClose={() => setToast(null)} />
         </div>
     );

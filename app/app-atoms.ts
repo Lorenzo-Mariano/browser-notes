@@ -17,6 +17,7 @@ export const themeNames = [
 ] as const;
 
 export const settingsAtom = atomWithStorage("settings", {
+    epubAllowScripts: false,
     pdfFollowsTheme: true,
 });
 

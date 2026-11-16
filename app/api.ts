@@ -166,6 +166,56 @@ export const api = {
         return (await res.json()) as { message: string };
     },
 
+    signUp: async (inputs: FormData) => {
+        const credentials = Object.fromEntries(inputs) as {
+            email: string;
+            password: string;
+            confirmPassword: string;
+        };
+
+        if (credentials.password !== credentials.confirmPassword) {
+            return {
+                ok: false,
+                email: credentials.email,
+                message: ["Passwords do not match."],
+            };
+        }
+
+        const res = await fetch(apiUrl + "/auth/sign-up", {
+            headers: {
+                "Content-Type": "application/json",
+            },
+            method: "POST",
+            credentials: "include",
+            body: JSON.stringify({
+                email: credentials.email,
+                password: credentials.password,
+                confirmPassword: credentials.confirmPassword,
+            }),
+        });
+
+        if (!res.ok) {
+            const error = (await res.json()) as Exception;
+
+            const messages = Array.isArray(error.message)
+                ? error.message
+                : [error.message];
+
+            return {
+                email: credentials.email,
+                message: messages,
+            };
+        }
+
+        const response = await res.json();
+
+        return { ok: true, ...response } as {
+            ok: boolean;
+            message: string[];
+            email: string;
+        };
+    },
+
     logout: async () => {
         const res = await fetch(apiUrl + "/auth/logout", {
             credentials: "include",
