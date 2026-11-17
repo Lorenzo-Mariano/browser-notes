@@ -57,7 +57,8 @@ export function Search({
             }}
         >
             <button type="submit">
-                <SearchIcon size={18} />
+                {/* <SearchIcon size={18} /> */}
+                <SearchIcon />
             </button>
 
             <input

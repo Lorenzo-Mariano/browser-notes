@@ -65,7 +65,7 @@ export const themes: Record<
     },
 };
 
-export const navbarAtom = atom({
+export const navbarAtom = atom<{ hide: boolean; blockHiding: boolean }>({
     hide: false,
     blockHiding: false,
 });
@@ -78,3 +78,12 @@ export const controlsAtom = atom({
     // inside the controls bar.
     blockHiding: false,
 });
+
+export const scaleAtom = atom(0);
+
+export const vpAtom = atom<{
+    height: number;
+    width: number;
+}>();
+
+export const isMobileAtom = atom(false);

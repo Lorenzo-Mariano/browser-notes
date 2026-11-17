@@ -34,32 +34,30 @@ export default function Bookshelf({
 
     return (
         <div id="page" className={styles.page}>
-            {books ? (
-                <section className={styles.books}>
-                    {books?.length === 0 ? (
-                        <div className={styles.noBooks}>
-                            <h1>You have no books.</h1>
-                            <span>Import some to get started.</span>
-                        </div>
-                    ) : (
-                        books?.map((book) => (
-                            <Book
-                                key={book.id}
-                                book={book}
-                                openMenuId={openMenuId}
-                                setOpenMenuId={setOpenMenuId}
-                                onDelete={(id) =>
-                                    submit(
-                                        { bookId: String(id) },
-                                        { method: "delete" },
-                                    )
-                                }
-                            />
-                        ))
-                    )}
-                </section>
-            ) : (
+            {!books ? (
                 <LoginPrompt />
+            ) : !books.length ? (
+                <div className={styles.noBooks}>
+                    <h1>You have no books.</h1>
+                    <span>Import some to get started.</span>
+                </div>
+            ) : (
+                <section className={styles.books}>
+                    {books.map((book) => (
+                        <Book
+                            key={book.id}
+                            book={book}
+                            openMenuId={openMenuId}
+                            setOpenMenuId={setOpenMenuId}
+                            onDelete={(id) =>
+                                submit(
+                                    { bookId: String(id) },
+                                    { method: "delete" },
+                                )
+                            }
+                        />
+                    ))}
+                </section>
             )}
 
             <BookToast message={toast} onClose={() => setToast(null)} />

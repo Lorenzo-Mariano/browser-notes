@@ -2,6 +2,9 @@
     position-anchor: --login-anchor;
     position-area: right;
 
+    max-width: 300px;
+    width: 100%;
+
     form {
       display: flex;
       flex-direction: column;
@@ -18,7 +21,9 @@
       }
 
       input:is([type="email"], [type="password"]) {
-        width: 300px;
+        align-self: stretch;
+        flex-grow: 1;
+
         padding: 0.5rem;
         border: 2px dashed var(--border);
         border-radius: unset;
@@ -34,33 +39,32 @@
         color: var(--danger);
       }
 
-      .submitWrapper {
-        display: flex;
+      input[type="submit"] {
         align-self: stretch;
 
-        padding-inline: 1rem;
+        margin: 0 1rem;
+        padding: 0.6rem 1.25rem;
+        border-radius: 0.4rem;
 
-        input[type="submit"] {
-          align-self: flex-end;
+        background-color: var(--primary) !important;
+        border: 1px solid var(--border);
+        color: var(--background);
 
-          width: 100%;
-          padding: 0.6rem 1.25rem;
-          border-radius: 0.4rem;
+        &:hover {
+          cursor: pointer;
+          opacity: 0.85;
+        }
 
-          background-color: var(--primary) !important;
-          border: 1px solid var(--border);
-          color: var(--background);
-
-          &:hover {
-            cursor: pointer;
-            opacity: 0.85;
-          }
-
-          &:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-          }
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
         }
       }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .login {
+      position-area: top;
     }
   }

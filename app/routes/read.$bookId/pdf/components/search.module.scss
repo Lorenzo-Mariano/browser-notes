@@ -2,6 +2,11 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+
+  >input {
+    // ito lang pala oh my gulay
+    min-width: 2ch;
+  }
 }
 
 .modalShadow {

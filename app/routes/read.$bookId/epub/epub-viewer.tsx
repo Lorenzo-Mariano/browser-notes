@@ -50,8 +50,8 @@ export function EpubViewer({ epub }: { epub: ArrayBuffer | string }) {
                 }}
                 showToc={false} // i think i'll do it myself
                 epubOptions={{
-                    // manager: "continuous",
-                    // flow: "scrolled",
+                    manager: "continuous",
+                    flow: "scrolled",
                     allowScriptedContent: true,
                 }}
                 searchQuery={search.query}

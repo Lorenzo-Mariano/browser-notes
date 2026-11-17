@@ -28,7 +28,7 @@ export function SearchBar() {
             <input
                 type="text"
                 onKeyDown={(e) => e.key === "Enter" && enterSearch()}
-                placeholder="Search in this book..."
+                placeholder="Search this book..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
             />

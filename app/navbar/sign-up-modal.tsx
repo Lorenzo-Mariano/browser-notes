@@ -1,11 +1,23 @@
 import styles from "./sign-up-modal.module.scss";
+import { useViewportEdges } from "./utils/useViewportEdges";
+import { useRef } from "react";
 import { useFetcher } from "react-router";
 
 export function SignUpModal() {
     const { Form, data, state } = useFetcher();
+    const modalRef = useRef<HTMLDivElement>(null);
+    const { left, right } = useViewportEdges(modalRef);
 
     return (
-        <div id="sign-up" popover="auto" className={styles.signUp}>
+        <div
+            id="sign-up"
+            popover="auto"
+            className={styles.signUp}
+
+            ref={modalRef}
+            data-touching-left={left}
+            data-touching-right={right}
+        >
             <Form action="/sign-up" method="POST">
                 <header>
                     <h2>Sign Up</h2>

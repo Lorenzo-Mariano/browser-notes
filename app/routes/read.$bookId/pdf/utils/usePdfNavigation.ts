@@ -45,5 +45,13 @@ export function usePdfNavigation() {
         }
     }, [pages.current, spread]);
 
-    return [pages, setPages] as const;
+    useEffect(() => {
+        if (!pages.current && !!pages.total && pages.batch.includes(0)) {
+            // if during reading, current happens to be smaller than spread,
+            // bitin yung magiging nakikta na num of pages, so sync up
+            if (pages.current < spread) {
+                setPages((prev) => ({ ...prev, current: spread }));
+            }
+        }
+    }, [spread]);
 }

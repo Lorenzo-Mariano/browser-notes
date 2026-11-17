@@ -1,16 +1,23 @@
 import { Bookmarks } from "../../components/bookmarks";
 import { useIntroduce } from "../../utils/useIntroduce";
 import { pageAtom, spreadAtom } from "../pdf-atoms";
-import styles from "./controls.module.scss";
+import styles from "./desktop-controls.module.scss";
 import { PageJump } from "./page-jump";
 import { Search } from "./search";
 import { useAtom } from "jotai";
 import { Lock, LockOpen } from "lucide-react";
 import { PDFParse, type TextResult } from "pdf-parse";
 import { useEffect, useRef } from "react";
+import type { GridImperativeAPI } from "react-window";
 import { controlsAtom } from "~/app-atoms";
 
-export function Controls({ pdf }: { pdf: string | Uint8Array }) {
+export function DesktopControls({
+    pdf,
+    gridRef,
+}: {
+    pdf: string | Uint8Array;
+    gridRef: GridImperativeAPI | null;
+}) {
     const [controlsState, setControlsState] = useAtom(controlsAtom);
     const [spread, setSpread] = useAtom(spreadAtom);
     const [pages, setPages] = useAtom(pageAtom);
@@ -20,36 +27,36 @@ export function Controls({ pdf }: { pdf: string | Uint8Array }) {
     // lowk wanna put this in its own hook, return a state instead.
     // i wanna disable the search bar if we don't have text.
     const textRef = useRef<TextResult>(null);
-    useEffect(() => {
-        let pdfParser: PDFParse | null = null;
-
-        async function parseTask() {
-            if (typeof pdf === "string") {
-                pdfParser = new PDFParse({ url: pdf });
-            } else {
-                pdfParser = new PDFParse({ data: pdf });
-            }
-
-            try {
-                const text = await pdfParser.getText();
-                textRef.current = text;
-            } catch (error) {
-                console.error("Failed to load or search PDF:", error);
-            } finally {
-                await pdfParser.destroy();
-                pdfParser = null;
-            }
-        }
-
-        parseTask();
-
-        return () => {
-            textRef.current = null;
-            if (pdfParser) {
-                pdfParser.destroy();
-            }
-        };
-    }, []);
+    // useEffect(() => {
+    //     let pdfParser: PDFParse | null = null;
+    //
+    //     async function parseTask() {
+    //         if (typeof pdf === "string") {
+    //             pdfParser = new PDFParse({ url: pdf });
+    //         } else {
+    //             pdfParser = new PDFParse({ data: pdf });
+    //         }
+    //
+    //         try {
+    //             const text = await pdfParser.getText();
+    //             textRef.current = text;
+    //         } catch (error) {
+    //             console.error("Failed to load or search PDF:", error);
+    //         } finally {
+    //             await pdfParser.destroy();
+    //             pdfParser = null;
+    //         }
+    //     }
+    //
+    //     parseTask();
+    //
+    //     return () => {
+    //         textRef.current = null;
+    //         if (pdfParser) {
+    //             pdfParser.destroy();
+    //         }
+    //     };
+    // }, []);
 
     return (
         <>
@@ -88,7 +95,7 @@ export function Controls({ pdf }: { pdf: string | Uint8Array }) {
                 </div>
 
                 <div className={styles.group}>
-                    <PageJump />
+                    <PageJump gridRef={gridRef} />
                 </div>
 
                 <div className={styles.group}>

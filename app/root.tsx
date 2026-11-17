@@ -1,6 +1,6 @@
 import type { Route } from "./+types/root";
 import { api } from "./api";
-import { themeAtom, userAtom } from "./app-atoms";
+import { themeAtom, themes, userAtom } from "./app-atoms";
 import "./app.scss";
 import { NavBar } from "./navbar/navbar";
 import styles from "./root.module.scss";
@@ -15,6 +15,7 @@ import {
     ScrollRestoration,
     useNavigate,
 } from "react-router";
+import { PuffLoader } from "react-spinners";
 
 export const links: Route.LinksFunction = () => [
     { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -69,20 +70,23 @@ function App() {
     const theme = useAtomValue(themeAtom);
 
     return (
-        <main className={styles.app} data-theme={theme}>
+        <main
+            className={styles.app}
+            {...(theme ? { "data-theme": theme } : undefined)}
+        >
             <div id="modal-root" />
             <NavBar />
-            <div className={styles.outletWrapper}>
-                <Outlet />
-            </div>
+            <Outlet />
         </main>
     );
 }
 
 export function HydrateFallback() {
+    const theme = useAtomValue(themeAtom);
+
     return (
-        <main className={styles.fallback}>
-            <h1>Loading...</h1>
+        <main className={styles.fallback} data-theme={theme}>
+            <PuffLoader color={themes[theme].text} />
         </main>
     );
 }

@@ -37,6 +37,7 @@
 
   .group {
     display: flex;
+    align-items: center;
     gap: 0.5rem;
 
     button {
@@ -72,11 +73,12 @@
   }
 
   input {
-    border-radius: 0.25rem;
+    border-radius: 0.5rem;
     border-style: solid;
     border-color: var(--border);
     padding: 0.2rem 0.5rem;
 
+    height: 22px;
     background-color: var(--background);
   }
 }

@@ -11,15 +11,17 @@
 
     header {
       align-self: center;
+      margin: 0 1rem;
     }
 
     span {
-      margin-left: 0.5rem;
+      margin: 0 0.5rem;
     }
 
     input:is([type="email"], [type="password"]) {
-      width: 300px;
+      align-self: stretch;
       padding: 0.5rem;
+
       border: 2px dashed var(--border);
       border-radius: unset;
       border-inline: unset;
@@ -69,5 +71,11 @@
         }
       }
     }
+  }
+}
+
+@media(max-width: 640px) {
+  .signUp {
+    position-area: top;
   }
 }

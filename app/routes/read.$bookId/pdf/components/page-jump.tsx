@@ -1,10 +1,11 @@
-import { pageAtom } from "../pdf-atoms";
+import { pageAtom, spreadAtom } from "../pdf-atoms";
 import styles from "./page-jump.module.scss";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import { useFetcher } from "react-router";
+import type { GridImperativeAPI } from "react-window";
 
-export function PageJump() {
+export function PageJump({ gridRef }: { gridRef: GridImperativeAPI | null }) {
     // OK I JUST LEARNED SOMETHING...
     // BECAUSE THIS IS A CUSTOM HOOK BUT NOT A CONTEXT,
     // THIS IS CAUSING US TO FLIP 2X THE SPREAD. OKAY.
@@ -14,6 +15,7 @@ export function PageJump() {
     const [jump, setJump] = useState(String(pages.current));
     const { Form } = useFetcher();
     const jumpInput = useRef<HTMLInputElement>(null);
+    const spread = useAtomValue(spreadAtom);
 
     useEffect(() => {
         if (jumping) {
@@ -24,23 +26,38 @@ export function PageJump() {
     return (
         <Form
             className={styles.form}
-            onSubmit={() =>
-                setPages((prev) => ({
-                    ...prev,
-                    current: parseInt(jump),
-                }))
-            }
+            onSubmit={() => {
+                gridRef?.scrollToColumn({
+                    index: parseInt(jump) - 1,
+                    behavior: "smooth",
+                    align: "center",
+                });
+
+                // setPages((prev) => ({
+                //     ...prev,
+                //     loaded: [parseInt(jump)],
+                //     // current: parseInt(jump),
+                // }))
+
+                // setPages((prev) => ({
+                //     ...prev,
+                //     current: Math.max(spread, parseInt(jump)),
+                // }))
+            }}
         >
             {jumping ? (
                 <input
                     ref={jumpInput}
                     type="number"
-                    defaultValue={pages.current}
+                    value={jump}
                     onChange={(e) => setJump(e.target.value)}
                     onBlur={() => setJumping(false)}
                     onKeyDown={(e) =>
                         e.key === "Escape" ? e.currentTarget.blur() : null
                     }
+                    style={{
+                        width: `${Math.max(pages.total.toString().length, 1)}ch`,
+                    }}
                 />
             ) : (
                 <input
@@ -48,7 +65,11 @@ export function PageJump() {
                     value={pages.current}
                     onFocus={(e) => {
                         setJumping(true);
+                        setJump(String(pages.current));
                         e.currentTarget.blur();
+                    }}
+                    style={{
+                        width: `${Math.max(pages.total.toString().length, 1)}ch`,
                     }}
                 />
             )}

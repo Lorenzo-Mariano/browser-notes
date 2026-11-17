@@ -1,21 +1,33 @@
 import styles from "./settings.module.scss";
+import { useViewportEdges } from "./utils/useViewportEdges";
 import { useAtom } from "jotai";
+import { useRef } from "react";
 import { settingsAtom, themeAtom, themeNames, type Theme } from "~/app-atoms";
 
 export function SettingsModal() {
     const [theme, setTheme] = useAtom(themeAtom);
     const [settings, setSettings] = useAtom(settingsAtom);
+    const modalRef = useRef<HTMLDivElement>(null);
+    const { left, right } = useViewportEdges(modalRef);
 
     return (
-        <div id="settings" popover="auto" className={styles.settings}>
+        <div
+            id="settings"
+            popover="auto"
+            className={styles.settings}
+
+            ref={modalRef}
+            data-touching-left={left}
+            data-touching-right={right}
+        >
             <header>
                 <h2>Settings</h2>
                 <p>Modify the look and feel to your liking.</p>
             </header>
 
-            <fieldset className={styles.theme}>
+            <fieldset id="theme">
                 <legend>Theme</legend>
-                <div>
+                <div className={styles.theme}>
                     {themeNames.map((themeName) => (
                         <label htmlFor={themeName} key={themeName}>
                             <input
@@ -33,9 +45,9 @@ export function SettingsModal() {
                 </div>
             </fieldset>
 
-            <fieldset className={styles.pdf} id="pdf">
+            <fieldset id="pdf">
                 <legend>PDF Viewer</legend>
-                <div>
+                <div className={styles.pdf}>
                     <label htmlFor="pdf-theme">
                         <input
                             id="pdf-theme"

@@ -1,0 +1,93 @@
+.viewer {
+  display: flex;
+  justify-content: center;
+  flex: auto;
+  height: 100%;
+  max-width: 100dvw;
+
+  .document {
+    display: flex;
+    gap: 1rem;
+
+    max-width: 100%;
+    overflow: auto;
+
+    &.loading {
+      background-color: var(--secondary);
+    }
+
+    .pageWrapper {
+      .page {
+        &.loading {
+          height: 100dvh;
+          width: 100dvh / 1.4;
+          background-color: var(--primary);
+        }
+      }
+    }
+
+    .pending {
+      display: flex;
+      width: calc(100dvh / 1.5);
+
+      justify-content: center;
+      align-items: center;
+
+      background-color: var(--surface);
+
+      * {
+        color: var(--background);
+      }
+    }
+  }
+
+  .centerLine {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+
+    background-color: var(--danger);
+    width: 2px;
+    height: 100%;
+  }
+
+  &[data-theme='solarized-light'] {
+    .document .page {
+      filter: sepia(0.22) saturate(1.05) brightness(0.98);
+    }
+  }
+
+  &[data-theme='gruvbox'] {
+    .document .page {
+      filter: invert(0.88) hue-rotate(180deg) sepia(0.08) saturate(1.05) brightness(0.94) contrast(1.04) !important;
+    }
+  }
+
+  &[data-theme='nord'] {
+    .document .page {
+      filter: invert(0.88) hue-rotate(180deg) brightness(0.94) contrast(1.02);
+    }
+  }
+
+  &[data-theme='tokyo-night'] {
+    .document .page {
+      filter: invert(0.86) hue-rotate(180deg) brightness(0.92) contrast(1.05);
+    }
+  }
+
+  &[data-theme='everforest'] {
+    .document .page {
+      filter: invert(0.84) hue-rotate(165deg) saturate(0.75) brightness(0.9) contrast(0.96);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .viewer {
+
+    .document {
+      flex-direction: column;
+    }
+  }
+
+}

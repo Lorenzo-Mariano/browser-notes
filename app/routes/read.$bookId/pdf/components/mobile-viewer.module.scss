@@ -1,0 +1,58 @@
+// mobile
+.viewer {
+  display: flex;
+  flex-direction: column;
+
+  flex-grow: 1;
+  // height: 50%;
+
+  // height: 100dvh;
+
+  .document.mobile {
+
+    flex: 1 1 auto;
+    overflow-y: auto;
+    height: 0px;
+
+    .page {
+      zoom: 0.5;
+    }
+  }
+
+  .loading {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &[data-theme='solarized-light'] {
+    .document .page {
+      filter: sepia(0.22) saturate(1.05) brightness(0.98);
+    }
+  }
+
+  &[data-theme='gruvbox'] {
+    .document .page {
+      filter: invert(0.88) hue-rotate(180deg) sepia(0.08) saturate(1.05) brightness(0.94) contrast(1.04) !important;
+    }
+  }
+
+  &[data-theme='nord'] {
+    .document .page {
+      filter: invert(0.88) hue-rotate(180deg) brightness(0.94) contrast(1.02);
+    }
+  }
+
+  &[data-theme='tokyo-night'] {
+    .document .page {
+      filter: invert(0.86) hue-rotate(180deg) brightness(0.92) contrast(1.05);
+    }
+  }
+
+  &[data-theme='everforest'] {
+    .document .page {
+      filter: invert(0.84) hue-rotate(165deg) saturate(0.75) brightness(0.9) contrast(0.96);
+    }
+  }
+}

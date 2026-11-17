@@ -14,8 +14,7 @@
   justify-content: center;
   z-index: 2; // epub render sits at 1
 
-
-  width: calc(1rem + 60px);
+  padding: 0 1rem;
   transition:
     width 200ms ease,
     padding 200ms ease,
@@ -41,20 +40,10 @@
 
     gap: 1rem;
     padding: 1rem;
-    margin-left: 1rem;
+    // margin-left: 1rem;
 
     border: 2px solid var(--border);
     border-radius: 1rem;
-
-    * {
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    a,
-    button {
-      border-radius: 0.25rem;
-    }
 
     button {
       background-color: unset;
@@ -64,7 +53,7 @@
       // every popover 'main parent'
       >div {
         padding: 1rem 0 1rem 0;
-        margin: 2rem;
+        margin: 0 0 0 2rem;
         cursor: auto;
 
         background-color: var(--surface);
@@ -89,6 +78,11 @@
           color: var(--background);
         }
       }
+    }
+
+    a,
+    button {
+      border-radius: 0.25rem;
     }
 
     .importButton {
@@ -117,7 +111,31 @@
   .wrapper {
     width: 100%;
     max-width: 100%;
+    border-top: 2px solid var(--border);
     order: 1;
+
+    position: sticky;
+
+    opacity: 1;
+    visibility: visible;
+    // transition: opacity 200ms ease, visibility 200ms ease;
+    transition: opacity 200ms ease;
+
+    &.isReading {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+    }
+
+    &.hidden {
+      opacity: 0;
+      // visibility: hidden;
+      // height: 0;
+      // display: none;
+      transform: none;
+      padding: initial;
+      pointer-events: none;
+    }
 
     .navbar {
       flex-direction: row;
@@ -128,6 +146,28 @@
       margin: unset;
       border: unset;
       gap: 0;
+
+      button {
+        >div {
+          border-bottom: none;
+          border-radius: unset;
+
+          border-top-left-radius: 0.5rem;
+          border-top-right-radius: 0.5rem;
+
+          margin: 0 0 1rem 0;
+
+          &[data-touching-left="true"] {
+            border-left: none;
+            border-top-left-radius: 0;
+          }
+
+          &[data-touching-right="true"] {
+            border-right: none;
+            border-top-right-radius: 0;
+          }
+        }
+      }
     }
   }
 }

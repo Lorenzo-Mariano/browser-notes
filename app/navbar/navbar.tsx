@@ -15,66 +15,75 @@ import {
     User,
     UserPlus,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router";
-import { navbarAtom, userAtom } from "~/app-atoms";
+import { isMobileAtom, navbarAtom, userAtom } from "~/app-atoms";
 
 export function NavBar() {
     const thickness = 2;
     const user = useAtomValue(userAtom);
+    const isMobile = useAtomValue(isMobileAtom);
     const { pathname } = useLocation();
+
     const isReading = pathname.startsWith("/read/");
     const [navbar, setNavbar] = useAtom(navbarAtom);
-    const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    function introduceSidebar(timer = 1000) {
-        setNavbar((prev) => ({ ...prev, hide: false }));
-
-        if (hideTimer.current) {
-            clearTimeout(hideTimer.current);
-        }
-
-        if (isReading) {
-            hideTimer.current = setTimeout(() => {
-                setNavbar((prev) => ({ ...prev, hide: true }));
-            }, timer);
-        }
-    }
-
-    function cancelHide() {
-        if (hideTimer.current) {
-            clearTimeout(hideTimer.current);
-            hideTimer.current = null;
-        }
-    }
+    const updateNavbar = (updates: Partial<typeof navbar>) =>
+        setNavbar((prev) => ({ ...prev, ...updates }));
 
     useEffect(() => {
         setNavbar({ hide: isReading, blockHiding: false });
-        cancelHide();
-
-        return cancelHide;
     }, [pathname]);
+
+    const navClass = [
+        styles.wrapper,
+        navbar.hide && !navbar.blockHiding && styles.hidden,
+        isReading && styles.isReading,
+    ]
+        .filter(Boolean)
+        .join(" ");
+
+    function Trigger() {
+        if (!isMobile && isReading) {
+            return (
+                <div
+                    className={styles.trigger}
+                    onMouseEnter={() => updateNavbar({ hide: false })}
+                />
+            );
+        }
+    }
+
+    const hideTimeout = useRef<number | undefined>(undefined);
+
+    const cancelHide = useCallback(() => {
+        window.clearTimeout(hideTimeout.current);
+        hideTimeout.current = undefined;
+    }, []);
+
+    // don't fire after unmount
+    useEffect(() => cancelHide, [cancelHide]);
 
     return (
         <>
-            {isReading && (
-                <div
-                    className={styles.trigger}
-                    onMouseEnter={() =>
-                        setNavbar((prev) => ({ ...prev, hide: false }))
-                    }
-                />
-            )}
-            <div
-                className={`${styles.wrapper} ${navbar.hide && !navbar.blockHiding ? styles.hidden : ""}`}
-            >
+            <Trigger />
+            <div className={navClass}>
                 <nav
-                    className={`${styles.navbar}`}
-                    onMouseLeave={() => introduceSidebar()}
+                    className={styles.navbar}
+                    onMouseEnter={cancelHide}
+                    onMouseLeave={() => {
+                        if (!isReading || isMobile) return;
+
+                        cancelHide(); // avoid stacking timers
+                        hideTimeout.current = window.setTimeout(() => {
+                            updateNavbar({ hide: true });
+                        }, 1000);
+                    }}
                 >
                     <NavLink to="/">
                         <LibraryBig strokeWidth={thickness} />
                     </NavLink>
+
                     <button
                         className={styles.importButton}
                         popoverTarget="import"
@@ -82,6 +91,7 @@ export function NavBar() {
                         <Import strokeWidth={thickness} />
                         <ImportModal />
                     </button>
+
                     {user?.eml ? (
                         <button
                             popoverTarget="account"
@@ -93,21 +103,23 @@ export function NavBar() {
                     ) : (
                         <>
                             <button
-                                className={styles.loginButton}
                                 popoverTarget="login"
+                                className={styles.loginButton}
                             >
                                 <LogIn strokeWidth={thickness} />
                                 <LoginModal />
                             </button>
+
                             <button
-                                className={styles.signupButton}
                                 popoverTarget="sign-up"
+                                className={styles.signupButton}
                             >
                                 <UserPlus strokeWidth={thickness} />
                                 <SignUpModal />
                             </button>
                         </>
                     )}
+
                     <button
                         className={styles.settingsButton}
                         popoverTarget="settings"
@@ -115,16 +127,17 @@ export function NavBar() {
                         <Settings strokeWidth={thickness} />
                         <SettingsModal />
                     </button>
+
                     {isReading && (
                         <button
                             className={
                                 navbar.blockHiding ? styles.locked : undefined
                             }
                             onClick={() =>
-                                setNavbar((prev) => ({
+                                updateNavbar({
                                     hide: false,
-                                    blockHiding: !prev.blockHiding,
-                                }))
+                                    blockHiding: !navbar.blockHiding,
+                                })
                             }
                         >
                             {navbar.blockHiding ? <Lock /> : <LockOpen />}

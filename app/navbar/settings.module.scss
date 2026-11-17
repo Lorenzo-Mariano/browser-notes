@@ -9,14 +9,23 @@
     margin: 0.5rem;
     padding: 0.5rem;
 
+    border-color: var(--border);
+
     >div {
       display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 0.4rem;
 
       label {
         display: block;
         text-align: start;
+      }
+
+      &.theme {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      &.pdf {
+        grid-template-columns: 1fr;
       }
     }
   }
@@ -27,5 +36,11 @@
     &[type="checkbox"] {
       margin-right: 0.4rem;
     }
+  }
+}
+
+@media(max-width: 640px) {
+  .settings {
+    position-area: top;
   }
 }

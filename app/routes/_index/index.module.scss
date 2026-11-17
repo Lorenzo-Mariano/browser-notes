@@ -8,26 +8,31 @@
 
   display: flex;
   flex-direction: column;
-  align-items: center;
 
-  width: 100%;
-  // height: 100dvh;
   height: 100%;
-  flex-grow: 1;
   overflow-y: scroll;
+
+  flex-grow: 1;
 
   .books {
     display: flex;
     flex-wrap: wrap;
-    padding: 1rem 0;
+
+    align-self: center;
     gap: var(--books-gap);
 
     // what am i doing with my life
+    padding: 1rem 0;
     width: calc((var(--cover-width) + (2 * var(--book-padding))) * var(--books-per-row) + (var(--books-gap) * (var(--books-per-row) - 1)) + (2 * var(--books-border-size) * var(--books-per-row)));
 
-    .noBooks {
-      width: max-content;
-      margin: 0 auto;
+    /* Internet Explorer 10+ */
+    -ms-overflow-style: none;
+
+    /* Firefox, Safari 18.2+, Chromium 121+ */
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
 
     .book {
@@ -62,16 +67,27 @@
     }
   }
 
+  .noBooks {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    align-self: center;
+    justify-content: center;
+    background-color: var(--border);
+  }
+
   .loginPrompt {
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    background-color: var(--border);
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .page {
     --cover-width: 150px;
     --cover-height: 225px;
@@ -81,10 +97,32 @@
 
 @media (max-width: 640px) {
   .page {
-    height: 100%;
+    --books-per-row: 3;
+
+    .books {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      height: 0px;
+    }
+
+    .noBooks {
+      align-self: center;
+    }
 
     .loginPrompt {
       font-size: 75%;
     }
+  }
+}
+
+@media (max-width: 525px) {
+  .page {
+    --books-per-row: 2;
+  }
+}
+
+@media (max-width: 350px) {
+  .page {
+    --books-per-row: 1;
   }
 }
