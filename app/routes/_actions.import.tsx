@@ -1,11 +1,7 @@
-import type { Route } from "./+types/import";
+import type { Route } from "./+types/_actions.import";
 import { api } from "~/api";
 
 export async function clientAction({ request }: Route.ActionArgs) {
-    try {
-        const response = await api.uploadBooks(await request.formData());
-        return response;
-    } catch (error) {
-        throw error;
-    }
+    const response = await api.uploadBooks(await request.formData());
+    return response;
 }

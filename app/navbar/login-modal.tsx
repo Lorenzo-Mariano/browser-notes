@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { useFetcher } from "react-router";
 
 export function LoginModal() {
-    const { Form, data, state } = useFetcher();
+    const fetcher = useFetcher();
     const modalRef = useRef<HTMLDivElement>(null);
     const { left, right } = useViewportEdges(modalRef);
 
@@ -18,14 +18,14 @@ export function LoginModal() {
             data-touching-left={left}
             data-touching-right={right}
         >
-            <Form method="POST" action="/login">
+            <fetcher.Form method="POST" action="/login">
                 <header>
                     <h2>Login</h2>
                     <p>Sign in to see your books.</p>
                 </header>
 
-                {data?.error && (
-                    <span className={styles.error}>{data.message}</span>
+                {fetcher.data?.error && (
+                    <span className={styles.error}>{fetcher.data.message}</span>
                 )}
 
                 <span>Email</span>
@@ -36,9 +36,13 @@ export function LoginModal() {
 
                 <input
                     type="submit"
-                    value={state === "submitting" ? "Logging in..." : "Login"}
+                    value={
+                        fetcher.state === "submitting"
+                            ? "Logging in..."
+                            : "Login"
+                    }
                 />
-            </Form>
+            </fetcher.Form>
         </div>
     );
 }

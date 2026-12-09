@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { useFetcher } from "react-router";
 
 export function ImportModal() {
-    const { Form, state, data } = useFetcher();
+    const fetcher = useFetcher();
     const modalRef = useRef<HTMLDivElement>(null);
     const { left, right } = useViewportEdges(modalRef);
-    const isUploading = state !== "idle";
+    const isUploading = fetcher.state !== "idle";
 
     return (
         <div
@@ -18,7 +18,11 @@ export function ImportModal() {
             data-touching-left={left}
             data-touching-right={right}
         >
-            <Form action="/import" method="POST" encType="multipart/form-data">
+            <fetcher.Form
+                action="/import"
+                method="POST"
+                encType="multipart/form-data"
+            >
                 <header>
                     <h2>Import books</h2>
                     <p>Upload your books to your library.</p>
@@ -33,8 +37,12 @@ export function ImportModal() {
                     required
                 />
 
-                {data?.message && (
-                    <p className={styles.message}>{data.message}</p>
+                {fetcher.data?.message && (
+                    <p className={styles.message}>{fetcher.data.message}</p>
+                )}
+
+                {fetcher.data?.error && (
+                    <p className={styles.error}>{fetcher.data.message}</p>
                 )}
 
                 <span>Supported formats: PDF and EPUB</span>
@@ -45,7 +53,7 @@ export function ImportModal() {
                     disabled={isUploading}
                     value={isUploading ? "Uploading..." : "Upload books"}
                 />
-            </Form>
+            </fetcher.Form>
         </div>
     );
 }

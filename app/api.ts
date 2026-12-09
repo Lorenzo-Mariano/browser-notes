@@ -75,7 +75,7 @@ export const api = {
 
         if (!response.ok) {
             const error = (await response.json()) as Exception;
-            throw new Error("Importing books failed: " + error.message);
+            return error;
         }
 
         return (await response.json()) as { message: string };
