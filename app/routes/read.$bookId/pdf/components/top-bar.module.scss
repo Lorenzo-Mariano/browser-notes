@@ -1,0 +1,116 @@
+.topTrigger {
+  position: fixed;
+  z-index: 2;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 20px;
+  width: 50%;
+
+  margin: 0 auto;
+}
+
+
+.topBar {
+  z-index: 4;
+  position: fixed;
+  background-color: var(--surface);
+
+  flex: 1 1 300px;
+  padding: 1rem 1.5rem;
+  margin: 1rem;
+
+  border: 2px solid var(--border);
+  border-radius: 1rem;
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  transition: transform 200ms ease;
+
+  &.hidden {
+    transform: translateY(calc(-100% - 2rem));
+  }
+
+  button {
+    border-radius: 0.25rem;
+    padding: 0.15rem;
+
+    &:hover {
+      color: var(--background);
+      background-color: var(--primary);
+
+      * {
+        color: var(--background);
+      }
+    }
+  }
+
+  button.locked {
+    background-color: var(--secondary);
+
+    * {
+      color: var(--background);
+    }
+  }
+
+  // .group {
+  //   display: flex;
+  //   align-items: center;
+  //   gap: 0.5rem;
+  //
+  //   button {
+  //     border-radius: 0.25rem;
+  //     padding: 0.15rem;
+  //
+  //     &:hover {
+  //       color: var(--background);
+  //       background-color: var(--primary);
+  //
+  //       * {
+  //         color: var(--background);
+  //       }
+  //     }
+  //   }
+  //
+  //   .spread {
+  //     width: 2rem;
+  //
+  //     &.selected {
+  //       color: var(--background);
+  //       background-color: var(--secondary);
+  //     }
+  //   }
+  //
+  //   .locked {
+  //     background-color: var(--secondary);
+  //
+  //     * {
+  //       color: var(--background);
+  //     }
+  //   }
+  // }
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    margin: unset;
+    border-radius: 0;
+
+    box-sizing: border-box;
+    width: 100%;
+
+    border: unset;
+    border-bottom: 2px var(--border) solid;
+    padding: 1rem;
+
+    // allow search to get littler
+    >:first-child {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+  }
+}

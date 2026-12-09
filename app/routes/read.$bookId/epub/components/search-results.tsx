@@ -1,10 +1,10 @@
 import { cfiAtom, searchAtom } from "../epub-atoms";
 import styles from "./search-results.module.scss";
-import { useAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 
 export function SearchResults({ onClose }: { onClose: () => void }) {
     const [search, setSearch] = useAtom(searchAtom);
-    const [_, setLocation] = useAtom(cfiAtom);
+    const setLocation = useSetAtom(cfiAtom);
 
     return (
         <div
@@ -13,11 +13,14 @@ export function SearchResults({ onClose }: { onClose: () => void }) {
             onClick={(e) => (e.target === e.currentTarget ? onClose() : null)}
         >
             <div className={styles.modal}>
-                <h2>Search Results</h2>
+                <header>
+                    <h2>Search Results</h2>
+                    <hr />
+                </header>
                 {search.results.length ? (
                     <ul>
                         {search.results.map((match, i) => (
-                            <li key={i}>
+                            <li key={match.cfi}>
                                 <button
                                     onClick={() => {
                                         setSearch((prev) => ({

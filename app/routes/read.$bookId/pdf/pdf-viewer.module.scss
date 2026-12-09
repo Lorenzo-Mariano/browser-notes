@@ -7,16 +7,31 @@
 
   .document {
     display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 1rem;
 
-    max-width: 100%;
+    flex: auto;
     overflow: auto;
 
     &.loading {
       background-color: var(--secondary);
     }
 
+    .page.upscaled {
+      zoom: calc(1 / 4);
+    }
+
     .pageWrapper {
+      display: flex;
+      align-items: center;
+      padding-left: 16px;
+      background-color: var(--background);
+
+      &:first-child {
+        padding-left: 0;
+      }
+
       .page {
         &.loading {
           height: 100dvh;
@@ -83,11 +98,12 @@
 }
 
 @media (max-width: 640px) {
-  .viewer {
-
-    .document {
-      flex-direction: column;
-    }
-  }
-
+  // .viewer {
+  //   all: unset;
+  //   height: 100dvh;
+  //
+  //   .document {
+  //     flex-direction: column;
+  //   }
+  // }
 }

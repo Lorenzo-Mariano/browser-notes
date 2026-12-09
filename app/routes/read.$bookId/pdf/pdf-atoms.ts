@@ -10,7 +10,8 @@ export const pageAtom = atom({
     height: 0,
     width: 0,
     batch: [0],
-    loaded: [0],
+    // loaded: [0],
+    loaded: 0,
 });
 
 export const searchAtom = atom<{

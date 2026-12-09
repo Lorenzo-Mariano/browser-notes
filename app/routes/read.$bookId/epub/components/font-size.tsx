@@ -1,14 +1,16 @@
 import { fontAtom } from "../epub-atoms";
 import styles from "./font-size.module.scss";
-import { useAtom } from "jotai";
-import { Check, ChevronDown } from "lucide-react";
+import { useAtom, useAtomValue } from "jotai";
+import { ALargeSmall, Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { controlsAtom } from "~/app-atoms";
 
 const fontSizes = [50, 75, 100, 125, 150, 175, 200];
 
 export function FontSize() {
     const [{ size }, setFont] = useAtom(fontAtom);
     const [showDropdown, setShowDropdown] = useState(false);
+    const { hide, blockHiding } = useAtomValue(controlsAtom);
 
     return (
         <div className={styles.fontSize}>
@@ -17,11 +19,12 @@ export function FontSize() {
                 aria-expanded={showDropdown}
                 aria-haspopup="listbox"
             >
-                <span className={styles.label}>{size}%</span>
-                <ChevronDown size={16} />
+                <ALargeSmall />
+                {/* <span className={styles.label}>{size}%</span> */}
+                {/* <ChevronDown size={16} /> */}
             </button>
 
-            {showDropdown && (
+            {!hide && showDropdown && (
                 <div className={styles.dropdown} role="listbox">
                     {fontSizes.map((fontSize) => {
                         const isSelected = fontSize === size;

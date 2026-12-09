@@ -33,7 +33,7 @@ export function NavBar() {
 
     useEffect(() => {
         setNavbar({ hide: isReading, blockHiding: false });
-    }, [pathname]);
+    }, [pathname, isReading, setNavbar]);
 
     const navClass = [
         styles.wrapper,
@@ -43,108 +43,91 @@ export function NavBar() {
         .filter(Boolean)
         .join(" ");
 
-    function Trigger() {
-        if (!isMobile && isReading) {
-            return (
-                <div
-                    className={styles.trigger}
-                    onMouseEnter={() => updateNavbar({ hide: false })}
-                />
-            );
-        }
-    }
-
-    const hideTimeout = useRef<number | undefined>(undefined);
+    const hideTimeoutRef = useRef<number | undefined>(undefined);
 
     const cancelHide = useCallback(() => {
-        window.clearTimeout(hideTimeout.current);
-        hideTimeout.current = undefined;
+        window.clearTimeout(hideTimeoutRef.current);
+        hideTimeoutRef.current = undefined;
     }, []);
 
     // don't fire after unmount
     useEffect(() => cancelHide, [cancelHide]);
 
     return (
-        <>
-            <Trigger />
-            <div className={navClass}>
-                <nav
-                    className={styles.navbar}
-                    onMouseEnter={cancelHide}
-                    onMouseLeave={() => {
-                        if (!isReading || isMobile) return;
+        <div className={navClass}>
+            <nav
+                className={styles.navbar}
+                onMouseEnter={cancelHide}
+                onMouseLeave={() => {
+                    if (!isReading || isMobile) return;
 
-                        cancelHide(); // avoid stacking timers
-                        hideTimeout.current = window.setTimeout(() => {
-                            updateNavbar({ hide: true });
-                        }, 1000);
-                    }}
+                    cancelHide(); // avoid stacking timers
+                    hideTimeoutRef.current = window.setTimeout(() => {
+                        updateNavbar({ hide: true });
+                    }, 1000);
+                }}
+            >
+                <NavLink to="/">
+                    <LibraryBig strokeWidth={thickness} />
+                </NavLink>
+
+                <button className={styles.importButton} popoverTarget="import">
+                    <Import strokeWidth={thickness} />
+                    <ImportModal />
+                </button>
+
+                {user?.eml ? (
+                    <button
+                        popoverTarget="account"
+                        className={styles.accountButton}
+                    >
+                        <User strokeWidth={thickness} />
+                        <AccountModal user={user} />
+                    </button>
+                ) : (
+                    <>
+                        <button
+                            popoverTarget="login"
+                            className={styles.loginButton}
+                        >
+                            <LogIn strokeWidth={thickness} />
+                            <LoginModal />
+                        </button>
+
+                        <button
+                            popoverTarget="sign-up"
+                            className={styles.signupButton}
+                        >
+                            <UserPlus strokeWidth={thickness} />
+                            <SignUpModal />
+                        </button>
+                    </>
+                )}
+
+                <button
+                    className={styles.settingsButton}
+                    popoverTarget="settings"
                 >
-                    <NavLink to="/">
-                        <LibraryBig strokeWidth={thickness} />
-                    </NavLink>
+                    <Settings strokeWidth={thickness} />
+                    <SettingsModal />
+                </button>
 
+                {isReading && (
                     <button
-                        className={styles.importButton}
-                        popoverTarget="import"
+                        className={
+                            navbar.blockHiding ? styles.locked : undefined
+                        }
+                        onClick={() =>
+                            updateNavbar({
+                                hide: false,
+                                blockHiding: !navbar.blockHiding,
+                            })
+                        }
                     >
-                        <Import strokeWidth={thickness} />
-                        <ImportModal />
+                        {navbar.blockHiding ? <Lock /> : <LockOpen />}
                     </button>
-
-                    {user?.eml ? (
-                        <button
-                            popoverTarget="account"
-                            className={styles.accountButton}
-                        >
-                            <User strokeWidth={thickness} />
-                            <AccountModal user={user} />
-                        </button>
-                    ) : (
-                        <>
-                            <button
-                                popoverTarget="login"
-                                className={styles.loginButton}
-                            >
-                                <LogIn strokeWidth={thickness} />
-                                <LoginModal />
-                            </button>
-
-                            <button
-                                popoverTarget="sign-up"
-                                className={styles.signupButton}
-                            >
-                                <UserPlus strokeWidth={thickness} />
-                                <SignUpModal />
-                            </button>
-                        </>
-                    )}
-
-                    <button
-                        className={styles.settingsButton}
-                        popoverTarget="settings"
-                    >
-                        <Settings strokeWidth={thickness} />
-                        <SettingsModal />
-                    </button>
-
-                    {isReading && (
-                        <button
-                            className={
-                                navbar.blockHiding ? styles.locked : undefined
-                            }
-                            onClick={() =>
-                                updateNavbar({
-                                    hide: false,
-                                    blockHiding: !navbar.blockHiding,
-                                })
-                            }
-                        >
-                            {navbar.blockHiding ? <Lock /> : <LockOpen />}
-                        </button>
-                    )}
-                </nav>
-            </div>
-        </>
+                )}
+            </nav>
+        </div>
     );
 }

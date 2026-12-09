@@ -7,19 +7,24 @@ import type { TextResult } from "pdf-parse";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFetcher } from "react-router";
+import type { GridImperativeAPI } from "react-window";
 import { controlsAtom } from "~/app-atoms";
 
 export function Search({
-    textRef,
+    gridRef,
+    text,
 }: {
-    textRef: React.RefObject<TextResult | null>;
+    text: TextResult | null;
+    gridRef: GridImperativeAPI | null;
 }) {
     const searchBarRef = useRef<HTMLInputElement>(null);
 
-    const { Form } = useFetcher();
+    const fetcher = useFetcher();
     const setControlsState = useSetAtom(controlsAtom);
     const [search, setSearch] = useAtom(searchAtom);
     const [showModal, setShowModal] = useState(false);
+
+    const rootRef = useRef<HTMLDivElement>(null);
 
     function focusSearchBar(event: KeyboardEvent) {
         if (event.key === "/") {
@@ -29,6 +34,8 @@ export function Search({
     }
 
     useEffect(() => {
+        rootRef.current = document.querySelector("#modal-root");
+
         if (searchBarRef.current) {
             window.addEventListener("keyup", focusSearchBar);
         }
@@ -38,18 +45,24 @@ export function Search({
         };
     }, []);
 
+    if (!rootRef.current) {
+        console.log("No modal root found, not rendering search component");
+        return;
+    }
+
     return (
-        <Form
+        <fetcher.Form
             className={styles.searchForm}
             onSubmit={() => {
-                const textLayer = textRef.current;
+                // const textLayer = textRef.current;
+                // const textLayer = text;
 
-                if (textLayer) {
+                if (text) {
                     console.log("text layer has");
 
                     setSearch((prev) => ({
                         ...prev,
-                        matches: searchPdf(search.query, textLayer),
+                        matches: searchPdf(search.query, text),
                     }));
 
                     setShowModal(true);
@@ -57,13 +70,12 @@ export function Search({
             }}
         >
             <button type="submit">
-                {/* <SearchIcon size={18} /> */}
                 <SearchIcon />
             </button>
 
             <input
                 contentEditable
-                disabled={!textRef.current}
+                disabled={!text}
                 type="text"
                 ref={searchBarRef}
                 placeholder="Search in this book..."
@@ -85,17 +97,27 @@ export function Search({
                 }
             />
             {showModal &&
+                rootRef.current &&
                 createPortal(
-                    <Results onClose={() => setShowModal(false)} />,
-                    document.getElementById("modal-root")!,
+                    <Results
+                        gridRef={gridRef}
+                        onClose={() => setShowModal(false)}
+                    />,
+                    rootRef.current,
                 )}
-        </Form>
+        </fetcher.Form>
     );
 }
 
-export function Results({ onClose }: { onClose: () => void }) {
+export function Results({
+    onClose,
+    gridRef,
+}: {
+    onClose: () => void;
+    gridRef: GridImperativeAPI | null;
+}) {
     const [search, setSearch] = useAtom(searchAtom);
-    const [_, setPageInfo] = useAtom(pageAtom);
+    const [_, setPages] = useAtom(pageAtom);
 
     return (
         <div
@@ -116,11 +138,16 @@ export function Results({ onClose }: { onClose: () => void }) {
                                             ...prev,
                                             focused: i,
                                         }));
-                                        setPageInfo((prev) => {
+                                        setPages((prev) => {
                                             return {
                                                 ...prev,
                                                 current: match.page,
                                             };
+                                        });
+                                        gridRef?.scrollToColumn({
+                                            index: match.page - 1,
+                                            align: "center",
+                                            behavior: "smooth",
                                         });
                                     }}
                                 >

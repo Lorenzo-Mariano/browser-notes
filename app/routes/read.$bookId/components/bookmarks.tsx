@@ -1,8 +1,10 @@
 import styles from "./bookmarks.module.scss";
+import { useAtomValue } from "jotai";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { api } from "~/api";
+import { controlsAtom } from "~/app-atoms";
 
 interface BookmarksProps {
     location: string | number;
@@ -14,6 +16,7 @@ export function Bookmarks({ location, onNavigate, getLabel }: BookmarksProps) {
     const { bookId } = useParams();
     const [showDropdown, setShowDropdown] = useState(false);
     const [bookmarks, setBookmarks] = useState<string[]>([]);
+    const controlsState = useAtomValue(controlsAtom);
 
     const id = Number(bookId!);
 
@@ -50,7 +53,7 @@ export function Bookmarks({ location, onNavigate, getLabel }: BookmarksProps) {
                 {isBookmarked ? <BookmarkCheck /> : <Bookmark />}
             </button>
 
-            {showDropdown && (
+            {!controlsState.hide && showDropdown && (
                 <div className={styles.dropdown}>
                     <button onClick={addBookmark} disabled={isBookmarked}>
                         Bookmark current location

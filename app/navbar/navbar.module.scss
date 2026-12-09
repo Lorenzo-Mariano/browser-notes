@@ -1,31 +1,19 @@
-.trigger {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  top: 0;
-  width: 40px;
-
-  height: 100vh;
-}
-
 .wrapper {
   display: flex;
   flex-direction: column;
   justify-content: center;
   z-index: 2; // epub render sits at 1
 
-  padding: 0 1rem;
+  padding: 1rem;
+
   transition:
-    width 200ms ease,
     padding 200ms ease,
-    transform 200ms ease,
     opacity 200ms ease;
 
   &.hidden {
     width: 0;
     padding: 0;
 
-    transform: translateX(calc(-100% - 1rem));
     opacity: 0;
     pointer-events: none;
   }
@@ -40,7 +28,6 @@
 
     gap: 1rem;
     padding: 1rem;
-    // margin-left: 1rem;
 
     border: 2px solid var(--border);
     border-radius: 1rem;
@@ -110,16 +97,14 @@
 @media (max-width: 640px) {
   .wrapper {
     width: 100%;
-    max-width: 100%;
     border-top: 2px solid var(--border);
     order: 1;
+    padding: 0;
 
     position: sticky;
 
     opacity: 1;
-    visibility: visible;
-    // transition: opacity 200ms ease, visibility 200ms ease;
-    transition: opacity 200ms ease;
+    transition: opacity 200ms ease, transform 200ms ease;
 
     &.isReading {
       position: fixed;
@@ -128,13 +113,8 @@
     }
 
     &.hidden {
-      opacity: 0;
-      // visibility: hidden;
-      // height: 0;
-      // display: none;
-      transform: none;
-      padding: initial;
-      pointer-events: none;
+      width: 100%;
+      transform: translateY(calc(100% + 1rem));
     }
 
     .navbar {

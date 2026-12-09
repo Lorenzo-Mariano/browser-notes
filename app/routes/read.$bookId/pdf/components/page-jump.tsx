@@ -27,22 +27,18 @@ export function PageJump({ gridRef }: { gridRef: GridImperativeAPI | null }) {
         <Form
             className={styles.form}
             onSubmit={() => {
+                const parsedPage = parseInt(jump) - 1;
+
                 gridRef?.scrollToColumn({
-                    index: parseInt(jump) - 1,
-                    behavior: "smooth",
+                    index: parsedPage,
+                    behavior: "instant",
                     align: "center",
                 });
 
-                // setPages((prev) => ({
-                //     ...prev,
-                //     loaded: [parseInt(jump)],
-                //     // current: parseInt(jump),
-                // }))
-
-                // setPages((prev) => ({
-                //     ...prev,
-                //     current: Math.max(spread, parseInt(jump)),
-                // }))
+                setPages((prev) => ({
+                    ...prev,
+                    current: parsedPage,
+                }));
             }}
         >
             {jumping ? (

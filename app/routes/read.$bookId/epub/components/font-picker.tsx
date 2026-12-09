@@ -1,12 +1,20 @@
 import { fontAtom, fonts } from "../epub-atoms";
 import styles from "./font-picker.module.scss";
-import { useAtom } from "jotai";
-import { Check, ChevronDown } from "lucide-react";
+import { useAtom, useAtomValue } from "jotai";
+import {
+    BookType,
+    CaseSensitive,
+    Check,
+    ChevronDown,
+    Type,
+} from "lucide-react";
 import { useState } from "react";
+import { controlsAtom } from "~/app-atoms";
 
 export function FontPicker() {
     const [{ family }, setFont] = useAtom(fontAtom);
     const [showDropdown, setShowDropdown] = useState(false);
+    const controlsState = useAtomValue(controlsAtom);
 
     return (
         <div className={styles.fontPicker}>
@@ -15,11 +23,12 @@ export function FontPicker() {
                 aria-expanded={showDropdown}
                 aria-haspopup="listbox"
             >
-                <span className={styles.label}>{family}</span>
-                <ChevronDown size={16} />
+                {/* <span className={styles.label}>{family}</span> */}
+                <BookType />
+                {/* <ChevronDown size={16} /> */}
             </button>
 
-            {showDropdown && (
+            {!controlsState.hide && showDropdown && (
                 <div className={styles.dropdown} role="listbox">
                     {Object.keys(fonts).map((fontFamily) => {
                         const isSelected = fontFamily === family;

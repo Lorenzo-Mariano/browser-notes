@@ -1,6 +1,6 @@
 .topTrigger {
   position: fixed;
-  z-index: 3;
+  z-index: 2;
 
   top: 0;
   left: 0;
@@ -12,29 +12,28 @@
   margin: 0 auto;
 }
 
-.controls {
-  position: absolute;
+.topBar {
+  position: fixed;
   z-index: 2; // needs to be above epub 
 
   left: 50%;
-  transform: translate(-50%, 1rem);
+  transform: translate(-50%);
 
   display: flex;
   align-items: center;
   gap: 1rem;
 
-  margin: 0 auto;
-  padding: 0.5rem 1rem;
+  margin: 1rem;
+  padding: 1rem 1.5rem;
 
   border: 2px solid var(--border);
   border-radius: 1rem;
   background-color: var(--surface) !important;
 
-  transition: transform 200ms ease, opacity 200ms ease;
+  transition: transform 200ms ease;
 
   &.hidden {
-    transform: translate(calc(-50%), -50%);
-    opacity: 0;
+    transform: translate(-50%, calc(-100% - 1rem));
     pointer-events: none;
   }
 
@@ -59,10 +58,28 @@
       }
     }
   }
+}
 
-  .group {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
+@media (max-width: 640px) {
+  .topBar {
+    margin: unset;
+    border: unset;
+    border-radius: unset;
+
+    width: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
+    border-bottom: 2px solid var(--border);
+
+    justify-content: space-between;
+
+    >* {
+      flex: 1 0 auto;
+      min-width: 0;
+
+      &:first-child {
+        flex: 0 1 auto;
+      }
+    }
   }
 }

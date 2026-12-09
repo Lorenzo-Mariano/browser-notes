@@ -1,10 +1,16 @@
 import type { Route } from "./+types/root";
 import { api } from "./api";
-import { themeAtom, themes, userAtom } from "./app-atoms";
+import {
+    isMobileAtom,
+    navbarAtom,
+    themeAtom,
+    themes,
+    userAtom,
+} from "./app-atoms";
 import "./app.scss";
 import { NavBar } from "./navbar/navbar";
 import styles from "./root.module.scss";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtomValue, useSetAtom, type ExtractAtomValue } from "jotai";
 import { useEffect } from "react";
 import {
     isRouteErrorResponse,
@@ -13,6 +19,7 @@ import {
     Outlet,
     Scripts,
     ScrollRestoration,
+    useLocation,
     useNavigate,
 } from "react-router";
 import { PuffLoader } from "react-spinners";
@@ -75,10 +82,32 @@ function App() {
             {...(theme ? { "data-theme": theme } : undefined)}
         >
             <div id="modal-root" />
+            <Trigger />
             <NavBar />
             <Outlet />
         </main>
     );
+}
+
+function Trigger() {
+    const isMobile = useAtomValue(isMobileAtom);
+    const { pathname } = useLocation();
+    const isReading = pathname.startsWith("/read/");
+    const setNavbar = useSetAtom(navbarAtom);
+
+    type Navbar = ExtractAtomValue<typeof navbarAtom>;
+
+    const updateNavbar = (updates: Partial<Navbar>) =>
+        setNavbar((prev) => ({ ...prev, ...updates }));
+
+    if (!isMobile && isReading) {
+        return (
+            <div
+                className={styles.navbarTrigger}
+                onMouseEnter={() => updateNavbar({ hide: false })}
+            />
+        );
+    }
 }
 
 export function HydrateFallback() {
