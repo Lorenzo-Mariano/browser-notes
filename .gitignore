@@ -5,3 +5,6 @@
 # React Router
 /.react-router/
 /build/
+
+# to jot down tasks & thoughts
+scratchpad.md
