@@ -1,5 +1,5 @@
 import type { SearchResult } from "./utils/highlight";
-import { atom, useAtom } from "jotai";
+import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 
 export const cfiAtom = atom<string | number>(0);
@@ -7,9 +7,13 @@ export const cfiAtom = atom<string | number>(0);
 export const fontAtom = atomWithStorage<{
     family: FontFamily;
     size: number;
+    weight: number;
+    lineHeight: number;
 }>("font", {
     family: "PT Sans",
     size: 100,
+    weight: 400,
+    lineHeight: 1.2,
 });
 
 export const fonts = {

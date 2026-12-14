@@ -1,13 +1,7 @@
 import { fontAtom, fonts } from "../epub-atoms";
 import styles from "./font-picker.module.scss";
 import { useAtom, useAtomValue } from "jotai";
-import {
-    BookType,
-    CaseSensitive,
-    Check,
-    ChevronDown,
-    Type,
-} from "lucide-react";
+import { BookType, Check } from "lucide-react";
 import { useState } from "react";
 import { controlsAtom } from "~/app-atoms";
 
@@ -23,9 +17,7 @@ export function FontPicker() {
                 aria-expanded={showDropdown}
                 aria-haspopup="listbox"
             >
-                {/* <span className={styles.label}>{family}</span> */}
                 <BookType />
-                {/* <ChevronDown size={16} /> */}
             </button>
 
             {!controlsState.hide && showDropdown && (

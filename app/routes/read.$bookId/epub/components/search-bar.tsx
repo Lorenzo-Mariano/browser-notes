@@ -6,7 +6,13 @@ import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-export function SearchBar() {
+export function SearchBar({
+    isSearching,
+    onSearchHandler,
+}: {
+    isSearching: boolean;
+    onSearchHandler: () => void;
+}) {
     const setSearch = useSetAtom(searchAtom);
     const [input, setInput] = useState("");
     const [showModal, setShowModal] = useState(false);
@@ -27,17 +33,18 @@ export function SearchBar() {
 
     return (
         <div className={styles.search}>
-            <button onClick={enterSearch}>
+            <button onClick={onSearchHandler}>
                 <Search size={18} />
             </button>
-            <input
-                type="text"
-                onKeyDown={(e) => e.key === "Enter" && enterSearch()}
-                placeholder="Search this book..."
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-            />
-
+            {isSearching && (
+                <input
+                    type="text"
+                    onKeyDown={(e) => e.key === "Enter" && enterSearch()}
+                    placeholder="Search this book..."
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                />
+            )}
             {showModal &&
                 rootRef.current &&
                 createPortal(

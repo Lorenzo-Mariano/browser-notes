@@ -23,8 +23,9 @@
   align-items: center;
   gap: 1rem;
 
-  margin: 1rem;
+  margin: 1rem auto;
   padding: 1rem 1.5rem;
+  min-width: 329px;
 
   border: 2px solid var(--border);
   border-radius: 1rem;
@@ -35,6 +36,12 @@
   &.hidden {
     transform: translate(-50%, calc(-100% - 1rem));
     pointer-events: none;
+  }
+
+  >* {
+    &:first-child {
+      flex: 1 1 auto;
+    }
   }
 
   button {
@@ -73,13 +80,13 @@
 
     justify-content: space-between;
 
-    >* {
-      flex: 1 0 auto;
-      min-width: 0;
-
-      &:first-child {
-        flex: 0 1 auto;
-      }
-    }
+    // >* {
+    //   flex: 1 0 auto;
+    //   min-width: 0;
+    //
+    //   &:first-child {
+    //     flex: 1 1 auto;
+    //   }
+    // }
   }
 }

@@ -2,7 +2,13 @@ import TopBar from "./components/top-bar";
 import { cfiAtom, epubProgressAtom, fontAtom, searchAtom } from "./epub-atoms";
 import styles from "./epub-viewer.module.scss";
 import { registerTapToggle } from "./utils/epub-binds";
-import { applyFont, applyFontSize, registerFonts } from "./utils/epub-fonts";
+import {
+    applyFont,
+    applyFontSize,
+    applyFontWeight,
+    applyLineHeight,
+    registerFonts,
+} from "./utils/epub-text";
 import { applyTheme, registerThemeStyles } from "./utils/epub-themes";
 import { type SearchResult } from "./utils/highlight";
 import { useProgressEffect } from "./utils/useProgressEffect";
@@ -16,7 +22,7 @@ import { controlsAtom, navbarAtom, themeAtom } from "~/app-atoms";
 
 export function EpubViewer({ epub }: { epub: ArrayBuffer | string }) {
     const theme = useAtomValue(themeAtom);
-    const { family, size } = useAtomValue(fontAtom);
+    const { family, size, lineHeight, weight } = useAtomValue(fontAtom);
     const [location, setLocation] = useAtom(cfiAtom);
     const renditionRef = useRef<Rendition | null>(null);
     const prevResultsRef = useRef<SearchResult[]>([]);
@@ -48,6 +54,7 @@ export function EpubViewer({ epub }: { epub: ArrayBuffer | string }) {
                         console.log("percentageadjskfsd", percentage);
                     }
                 }}
+                // swipeable={true}
                 showToc={false} // i think i'll do it myself
                 epubOptions={{
                     manager: "continuous",
@@ -87,6 +94,8 @@ export function EpubViewer({ epub }: { epub: ArrayBuffer | string }) {
                 }}
                 contextLength={30}
                 getRendition={(rendition) => {
+                    console.log(lineHeight, "lineHeight kfjdkfjdkjkk");
+
                     renditionRef.current = rendition;
 
                     rendition.themes.default({
@@ -113,6 +122,8 @@ export function EpubViewer({ epub }: { epub: ArrayBuffer | string }) {
                     registerFonts(rendition);
                     applyFont(rendition, family);
                     applyFontSize(rendition, size);
+                    applyFontWeight(rendition, weight);
+                    applyLineHeight(rendition, lineHeight);
                 }}
             />
         </section>

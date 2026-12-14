@@ -3,18 +3,20 @@ import { useIntroduce } from "../../utils/useIntroduce";
 import { cfiAtom, epubProgressAtom } from "../epub-atoms";
 import { FontPicker } from "./font-picker";
 import { FontSize } from "./font-size";
+import { FontWeight } from "./font-weight";
+import { LineHeight } from "./line-height";
 import { SearchBar } from "./search-bar";
 import styles from "./top-bar.module.scss";
 import { useAtom, useAtomValue } from "jotai";
 import { Lock, LockOpen } from "lucide-react";
+import { useState } from "react";
 import { controlsAtom } from "~/app-atoms";
 
 export default function TopBar() {
     const [{ hide, blockHiding }, setControlsState] = useAtom(controlsAtom);
     const [location, setLocation] = useAtom(cfiAtom);
     const progress = useAtomValue(epubProgressAtom);
-
-    useIntroduce();
+    const [isSearching, setIsSearching] = useState(false);
 
     return (
         <>
@@ -35,28 +37,39 @@ export default function TopBar() {
                     setControlsState((prev) => ({ ...prev, hide: false }));
                 }}
             >
-                <SearchBar />
-                <span>{progress}%</span>
-                <FontPicker />
-                <FontSize />
-                <Bookmarks
-                    location={location}
-                    onNavigate={(cfi) => {
-                        setLocation(cfi);
+                <SearchBar
+                    isSearching={isSearching}
+                    onSearchHandler={() => {
+                        setIsSearching((prev) => !prev);
                     }}
-                    getLabel={(_, index) => `Bookmark ${index + 1}`}
                 />
-                <button
-                    className={blockHiding ? styles.locked : undefined}
-                    onClick={() =>
-                        setControlsState((prev) => ({
-                            hide: false,
-                            blockHiding: !prev.blockHiding,
-                        }))
-                    }
-                >
-                    {blockHiding ? <Lock /> : <LockOpen />}
-                </button>
+                {!isSearching && (
+                    <>
+                        <span>{progress}%</span>
+                        <FontPicker />
+                        <FontWeight />
+                        <FontSize />
+                        <LineHeight />
+                        <Bookmarks
+                            location={location}
+                            onNavigate={(cfi) => {
+                                setLocation(cfi);
+                            }}
+                            getLabel={(_, index) => `Bookmark ${index + 1}`}
+                        />
+                        <button
+                            className={blockHiding ? styles.locked : undefined}
+                            onClick={() =>
+                                setControlsState((prev) => ({
+                                    hide: false,
+                                    blockHiding: !prev.blockHiding,
+                                }))
+                            }
+                        >
+                            {blockHiding ? <Lock /> : <LockOpen />}
+                        </button>
+                    </>
+                )}
             </div>
         </>
     );

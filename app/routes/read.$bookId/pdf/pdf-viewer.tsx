@@ -1,12 +1,13 @@
 import { TopBar } from "./components/top-bar";
-import { pageAtom } from "./pdf-atoms";
+import { pageAtom, searchAtom } from "./pdf-atoms";
 import styles from "./pdf-viewer.module.scss";
+import { highlightPattern } from "./utils/func";
 import { options } from "./utils/pdf-options";
 import { usePinchEffect } from "./utils/usePinchEffect";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { PDFParse } from "pdf-parse";
 import { useCallback, useEffect, useRef } from "react";
-import { Document, Page, pdfjs } from "react-pdf";
+import { Document, Page, pdfjs, type TextItem } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 // z-index 3 ^
 import "react-pdf/dist/Page/TextLayer.css";
@@ -174,8 +175,9 @@ function PageWrapper({
     current: number;
     totalPages: number;
 }>) {
-    const { current } = useAtomValue(pageAtom);
     const scale = useAtomValue(scaleAtom);
+    const search = useAtomValue(searchAtom);
+    const { current } = useAtomValue(pageAtom);
     const setPages = useSetAtom(pageAtom);
 
     // used to be that we pass page, now react-window give
@@ -185,25 +187,35 @@ function PageWrapper({
     const upscaleFactor = 4;
 
     const classes = [styles.page, shouldUpscale && styles.upscaled].join(" ");
+    const dimensions =
+        vp.width <= 640 ? { width: vp.width } : { height: vp.height };
+
+    const highlighter = useCallback(
+        (textItem: TextItem) => {
+            return highlightPattern(textItem.str, search.query);
+        },
+        [search],
+    );
+
+    function onLoadHandler() {
+        setPages((prev) => ({ ...prev, loaded: prev.loaded + 1 }));
+    }
 
     return (
         <div
-            id={`page-wrapper-${page}`}
             {...ariaAttributes}
             style={style}
+            id={`page-wrapper-${page}`}
             className={styles.pageWrapper}
         >
             {page != 1 && <div className={styles.spacer}></div>}
             <Page
-                onLoadSuccess={() =>
-                    setPages((prev) => ({ ...prev, loaded: prev.loaded + 1 }))
-                }
+                customTextRenderer={highlighter}
+                onLoadSuccess={onLoadHandler}
                 className={classes}
                 pageNumber={page}
-                {...(vp.width <= 640
-                    ? { width: vp.width }
-                    : { height: vp.height })}
                 scale={shouldUpscale ? upscaleFactor : 1}
+                {...dimensions}
             />
             {page === totalPages - 1 && <div className={styles.spacer}></div>}
         </div>

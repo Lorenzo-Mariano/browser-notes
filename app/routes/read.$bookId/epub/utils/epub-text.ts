@@ -28,9 +28,17 @@ export function registerFonts(rendition: Rendition) {
 }
 
 export function applyFont(rendition: Rendition, font: FontFamily) {
-    rendition.themes.override("font-family", `"${font}"`);
+    rendition.themes.font(`"${font}"`);
 }
 
 export function applyFontSize(rendition: Rendition, fontSize: number) {
     rendition.themes.fontSize(`${fontSize}%`);
+}
+
+export function applyFontWeight(rendition: Rendition, fontWeight: number) {
+    rendition.themes.override("font-weight", fontWeight.toString());
+}
+
+export function applyLineHeight(rendition: Rendition, lineHeight: number) {
+    rendition.themes.override("line-height", lineHeight.toString());
 }
