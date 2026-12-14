@@ -24,28 +24,46 @@ export function TopBar({
     const [pages, setPages] = useAtom(pageAtom);
     const [text, setText] = useState<TextResult | null>(null);
 
+    // this chops the fetching in half, plus it stops when unmounting
     useEffect(() => {
-        let cancelled = false;
+        const controller = new AbortController();
+        let parser: PDFParse | null = null;
 
-        const parser = new PDFParse(
-            typeof pdf === "string" ? { url: pdf } : { data: pdf },
-        );
-
-        (async () => {
+        async function getPdfText() {
             try {
+                const response = await fetch(pdf as string, {
+                    signal: controller.signal,
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch PDF: ${response.status}`);
+                }
+
+                const buffer = await response.arrayBuffer();
+
+                if (controller.signal.aborted) return;
+
+                parser = new PDFParse({ data: buffer });
+
                 const result = await parser.getText();
-                if (!cancelled) setText(result);
+
+                if (!controller.signal.aborted) {
+                    setText(result);
+                }
             } catch (error) {
-                if (!cancelled) {
+                if (!controller.signal.aborted) {
                     console.error("Failed to load or parse PDF:", error);
                 }
             } finally {
-                await parser.destroy();
+                await parser?.destroy();
             }
-        })();
+        }
+
+        getPdfText();
 
         return () => {
-            cancelled = true;
+            controller.abort();
+            void parser?.destroy();
         };
     }, [pdf, setText]);
 
@@ -61,7 +79,6 @@ export function TopBar({
             <div
                 className={`${styles.topBar} ${controlsState.hide && !controlsState.blockHiding ? styles.hidden : ""}`}
                 onMouseLeave={() =>
-                    !isMobile &&
                     setControlsState((prev) => ({ ...prev, hide: true }))
                 }
             >

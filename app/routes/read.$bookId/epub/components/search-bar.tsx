@@ -1,15 +1,20 @@
-import { cfiAtom, searchAtom } from "../epub-atoms";
+import { SearchResults } from "../../components/search-results";
+import { searchAtom } from "../epub-atoms";
 import styles from "./search-bar.module.scss";
-import { SearchResults } from "./search-results";
-import { useAtom } from "jotai";
+import { useSetAtom } from "jotai";
 import { Search } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 export function SearchBar() {
-    const [search, setSearch] = useAtom(searchAtom);
+    const setSearch = useSetAtom(searchAtom);
     const [input, setInput] = useState("");
     const [showModal, setShowModal] = useState(false);
+    const rootRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        rootRef.current = document.querySelector("#modal-root");
+    }, []);
 
     function enterSearch() {
         setShowModal(true);
@@ -34,9 +39,13 @@ export function SearchBar() {
             />
 
             {showModal &&
+                rootRef.current &&
                 createPortal(
-                    <SearchResults onClose={() => setShowModal(false)} />,
-                    document.getElementById("modal-root")!,
+                    <SearchResults
+                        onClose={() => setShowModal(false)}
+                        gridRef={null}
+                    />,
+                    rootRef.current,
                 )}
         </div>
     );

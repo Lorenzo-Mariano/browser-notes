@@ -25,11 +25,11 @@
     .pageWrapper {
       display: flex;
       align-items: center;
-      padding-left: 16px;
       background-color: var(--background);
 
-      &:first-child {
-        padding-left: 0;
+      .spacer {
+        height: 100%;
+        width: 8px;
       }
 
       .page {
@@ -97,13 +97,4 @@
   }
 }
 
-@media (max-width: 640px) {
-  // .viewer {
-  //   all: unset;
-  //   height: 100dvh;
-  //
-  //   .document {
-  //     flex-direction: column;
-  //   }
-  // }
-}
+@media (max-width: 640px) {}

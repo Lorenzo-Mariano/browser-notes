@@ -133,13 +133,27 @@ export function PdfViewer({ pdf }: { pdf: string | Uint8Array }) {
                         rowCount={1}
                         columnCount={pages.total}
                         rowHeight={vp.height}
-                        columnWidth={
-                            16 + vp.width <= 640
-                                ? vp.width
-                                : vp.height / (pages.height / pages.width)
-                        }
+                        columnWidth={(index) => {
+                            const spacers =
+                                index === 0 || index === pages.total - 1
+                                    ? 8
+                                    : 8 * 2;
+
+                            if (vp.width <= 640) {
+                                return vp.width + spacers;
+                            }
+
+                            return (
+                                vp.height / (pages.height / pages.width) +
+                                spacers
+                            );
+                        }}
                         cellComponent={PageWrapper}
-                        cellProps={{ vp, current: pages.current }}
+                        cellProps={{
+                            vp,
+                            current: pages.current,
+                            totalPages: pages.total,
+                        }}
                     />
                 ) : (
                     <PuffLoader color={themes[theme].text} />
@@ -151,12 +165,14 @@ export function PdfViewer({ pdf }: { pdf: string | Uint8Array }) {
 
 function PageWrapper({
     vp,
+    totalPages,
     columnIndex,
     ariaAttributes,
     style,
 }: CellComponentProps<{
     vp: { height: number; width: number };
     current: number;
+    totalPages: number;
 }>) {
     const { current } = useAtomValue(pageAtom);
     const scale = useAtomValue(scaleAtom);
@@ -177,6 +193,7 @@ function PageWrapper({
             style={style}
             className={styles.pageWrapper}
         >
+            {page != 1 && <div className={styles.spacer}></div>}
             <Page
                 onLoadSuccess={() =>
                     setPages((prev) => ({ ...prev, loaded: prev.loaded + 1 }))
@@ -188,6 +205,7 @@ function PageWrapper({
                     : { height: vp.height })}
                 scale={shouldUpscale ? upscaleFactor : 1}
             />
+            {page === totalPages - 1 && <div className={styles.spacer}></div>}
         </div>
     );
 }

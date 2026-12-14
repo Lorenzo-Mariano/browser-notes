@@ -1,4 +1,5 @@
-import { pageAtom, searchAtom } from "../pdf-atoms";
+import { SearchResults } from "../../components/search-results";
+import { searchAtom } from "../pdf-atoms";
 import { searchPdf } from "../utils/func";
 import styles from "./search.module.scss";
 import { useAtom, useSetAtom } from "jotai";
@@ -54,9 +55,6 @@ export function Search({
         <fetcher.Form
             className={styles.searchForm}
             onSubmit={() => {
-                // const textLayer = textRef.current;
-                // const textLayer = text;
-
                 if (text) {
                     console.log("text layer has");
 
@@ -99,69 +97,12 @@ export function Search({
             {showModal &&
                 rootRef.current &&
                 createPortal(
-                    <Results
+                    <SearchResults
                         gridRef={gridRef}
                         onClose={() => setShowModal(false)}
                     />,
                     rootRef.current,
                 )}
         </fetcher.Form>
-    );
-}
-
-export function Results({
-    onClose,
-    gridRef,
-}: {
-    onClose: () => void;
-    gridRef: GridImperativeAPI | null;
-}) {
-    const [search, setSearch] = useAtom(searchAtom);
-    const [_, setPages] = useAtom(pageAtom);
-
-    return (
-        <div
-            className={styles.modalShadow}
-            id="matches"
-            onClick={(e) => (e.target === e.currentTarget ? onClose() : null)}
-        >
-            <div className={styles.modal}>
-                <h2>Search Results</h2>
-                {search.matches.length ? (
-                    <ul>
-                        {search.matches.map((match, i) => (
-                            <li key={i}>
-                                <span>Page {match.page} - </span>
-                                <button
-                                    onClick={() => {
-                                        setSearch((prev) => ({
-                                            ...prev,
-                                            focused: i,
-                                        }));
-                                        setPages((prev) => {
-                                            return {
-                                                ...prev,
-                                                current: match.page,
-                                            };
-                                        });
-                                        gridRef?.scrollToColumn({
-                                            index: match.page - 1,
-                                            align: "center",
-                                            behavior: "smooth",
-                                        });
-                                    }}
-                                >
-                                    {match.snippet}
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
-                ) : (
-                    <div>
-                        <span>No results found.</span>
-                    </div>
-                )}
-            </div>
-        </div>
     );
 }
