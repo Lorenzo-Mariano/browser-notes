@@ -6,6 +6,24 @@
   // MDN - flex CSS property:
   // "By default flex items don't shrink below their min-content size.
   // To change this, set the item's min-width or min-height."
+
+  .noBook {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    height: 100%;
+
+    .message {
+      line-height: 1.4;
+
+      a {
+        color: var(--primary);
+      }
+    }
+  }
 }
 
 @media (max-width: 640px) {
@@ -13,5 +31,9 @@
     // careful, epub might dfjksdfj
     display: flex;
     flex-direction: column;
+
+    .noBook {
+      padding: 1rem;
+    }
   }
 }

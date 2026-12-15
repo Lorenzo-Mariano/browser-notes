@@ -17,6 +17,7 @@ import {
     Links,
     Meta,
     Outlet,
+    redirect,
     Scripts,
     ScrollRestoration,
     useLocation,
@@ -35,6 +36,10 @@ export const links: Route.LinksFunction = () => [
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap",
     },
+    {
+        rel: "preconnect",
+        href: "https://challenges.cloudflare.com",
+    },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -48,6 +53,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 />
                 <Meta />
                 <Links />
+                <script
+                    src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+                    async
+                    defer
+                ></script>
             </head>
             <body>
                 {children}
@@ -57,6 +67,34 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </html>
     );
 }
+
+const publicPaths = new Set(["/", "/login", "/signup"]);
+
+export const authMiddleware: Route.ClientMiddlewareFunction = async (
+    { request },
+    next,
+) => {
+    console.log("Handling this req:", request);
+
+    const { pathname } = new URL(request.url);
+
+    if (publicPaths.has(pathname)) {
+        console.log("User is in public route, will not check JWT presence");
+        return next();
+    }
+
+    const authenticated = await api.me();
+
+    if (!authenticated) {
+        throw redirect("/");
+    }
+
+    return next();
+};
+
+export const clientMiddleware: Route.ClientMiddlewareFunction[] = [
+    authMiddleware,
+];
 
 export async function clientLoader() {
     const session = await api.me();

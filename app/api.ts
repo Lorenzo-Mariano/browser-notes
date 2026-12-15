@@ -67,9 +67,13 @@ export const api = {
     },
 
     uploadBooks: async (books: FormData) => {
+        const token = String(books.get("cf-turnstile-response") ?? "");
+        books.delete("cf-turnstile-response");
+
         const response = await fetch(import.meta.env.VITE_API_URL + "/books", {
             method: "POST",
             credentials: "include",
+            headers: { "X-Turnstile-Token": token },
             body: books,
         });
 

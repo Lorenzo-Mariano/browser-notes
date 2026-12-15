@@ -183,7 +183,7 @@ function PageWrapper({
     // used to be that we pass page, now react-window give
     // columnIndex / rowIndex + 1 to make 1-based
     const page = columnIndex + 1;
-    const shouldUpscale = page === current && scale >= 2;
+    const shouldUpscale = page === current && scale >= 1.25;
     const upscaleFactor = 4;
 
     const classes = [styles.page, shouldUpscale && styles.upscaled].join(" ");

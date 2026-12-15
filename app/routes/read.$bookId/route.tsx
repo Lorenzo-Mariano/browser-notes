@@ -3,21 +3,17 @@ import { EpubViewer } from "./epub/epub-viewer";
 import { PdfViewer } from "./pdf/pdf-viewer";
 import styles from "./read.module.scss";
 import { useAtomValue } from "jotai";
+import { Link } from "react-router";
 import { api } from "~/api";
 import { navbarAtom } from "~/app-atoms";
 
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
     try {
         const response = await api.getBook(params.bookId);
-
-        if (!response) {
-            throw new Error("book might neither be an epub or a pdf");
-        }
-
         return response;
     } catch (error) {
         console.log(error);
-        throw error instanceof Error ? error : new Error();
+        return null;
     }
 }
 
@@ -32,7 +28,7 @@ export default function Read(routeProps: Route.ComponentProps) {
 }
 
 function RenderViewer({ loaderData }: Route.ComponentProps) {
-    switch (loaderData.mimeType) {
+    switch (loaderData?.mimeType) {
         case "application/epub+zip":
             return <EpubViewer epub={loaderData.epubBuffer as ArrayBuffer} />;
 
@@ -50,6 +46,16 @@ function RenderViewer({ loaderData }: Route.ComponentProps) {
             return <PdfViewer pdf={loaderData.signedUrl!} />;
 
         default:
-            return null;
+            return (
+                <div className={styles.noBook}>
+                    <div className={styles.message}>
+                        <h1>Sorry, there is no such book.</h1>
+                        <p>
+                            {"We couldn't find any book with that ID, "}
+                            <Link to="/">Go Back?</Link>
+                        </p>
+                    </div>
+                </div>
+            );
     }
 }
