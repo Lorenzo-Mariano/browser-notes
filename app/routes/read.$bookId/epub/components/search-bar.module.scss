@@ -1,10 +1,16 @@
-  .search {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 
-    input {
-      flex: auto;
-      min-width: 0;
-    }
+  flex: initial;
+
+  &.searching {
+    flex: auto;
   }
+
+  input {
+    flex: auto;
+    min-width: 0;
+  }
+}

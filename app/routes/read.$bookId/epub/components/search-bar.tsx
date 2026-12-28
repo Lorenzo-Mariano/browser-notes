@@ -32,7 +32,7 @@ export function SearchBar({
     }
 
     return (
-        <div className={styles.search}>
+        <div className={`${styles.search} ${isSearching && styles.searching}`}>
             <button onClick={onSearchHandler}>
                 <Search size={18} />
             </button>
